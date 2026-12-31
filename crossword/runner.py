@@ -10,7 +10,7 @@ from random import Random
 from pydantic import model_validator
 
 from .coach import reflect
-from .creator import draft, finish, review, trial
+from .creator import finish, gather, trial
 from .learner import Clue, ReaderModel
 from .llm import Gateway
 from .models import LIMITS, MODELS, Puzzle, Record
@@ -21,20 +21,25 @@ from .storage import digest, read, write
 
 SEED = 42
 SEARCH = 160  # Layouts to try per search.
-ARMS = ("untrained", "reader model only", "notes only", "trained")
+# Puzzles per test day from each trained creator. The untrained one writes as many
+# as all the trained ones together, so both sides play the same number of games.
+COPIES = {"reader model only": 2, "trained": 4}
 
 
 class Plan(Record):
     training: tuple[date, ...]
+    repeats: tuple[tuple[date, ...], ...] = ()
     test: tuple[date, ...]
     final: tuple[date, ...]
     submission: date
 
     @model_validator(mode="after")
     def check_dates(self):
-        days = self.training + self.test + self.final
-        if len(self.training) != 5 or len(self.final) != 3:
-            raise ValueError("Use five training dates and three final dates")
+        days = sum(self.repeats, self.training) + self.test + self.final
+        if {len(t) for t in (self.training, *self.repeats)} != {5}:
+            raise ValueError("Every training run needs five dates")
+        if len(self.final) != 3:
+            raise ValueError("Use three final dates")
         if len(set(days)) != len(days):
             raise ValueError("Training, test and final dates must all be different")
         if (
@@ -101,7 +106,7 @@ def interval(gains, rounds=5000):
     return [round(means[int(rounds * q)], 2) for q in (0.025, 0.975)]
 
 
-def run_day(day, name, state, out, folder, **options):
+def run_day(day, name, state, out, folder, copy=0, **options):
     """Write one puzzle, play it as all three readers and save the result."""
     result = folder / "result.json"
     lock(
@@ -119,10 +124,14 @@ def run_day(day, name, state, out, folder, **options):
     news_dir = options.pop("news_dir", None)
     articles = collect(day, out / "news" / str(day), news_dir)
     client = Gateway(out / "replies" / str(day), **options)
-    pool = review(draft(articles, state.notes, client), client)
-    pool = trial(pool, articles, client)
+    pool = trial(gather(articles, state.notes, client), articles, client)
     made = finish(
-        pool, state.model(), SEED + day.toordinal(), SEARCH, state.used, client
+        pool,
+        state.model(),
+        SEED + day.toordinal() + 10_000 * copy,
+        SEARCH,
+        state.used,
+        client,
     )
     with ThreadPoolExecutor(len(LIMITS)) as readers:
         plays = tuple(
@@ -221,11 +230,12 @@ def tell(e):
         print(f"  new note: {n}")
 
 
-def train(plan, out, **options):
+def train(plan, out, days=None, folder=None, **options):
+    """Five rounds: write, watch, learn. Nothing is touched by hand in between."""
     state = State()
     log = []
-    folder = out / "train"
-    for i, day in enumerate(plan.training, 1):
+    folder = folder or out / "train"
+    for i, day in enumerate(days or plan.training, 1):
         where = folder / f"round-{i}"
         result = run_day(day, f"train-{i}", state, out, where, **options)
         saved = where / "creator.json"
@@ -272,54 +282,87 @@ def final(plan, out, **options):
 
 
 def compare(plan, out, **options):
-    """Did learning help, and which part? Four creators, same unseen days."""
-    full = trained(out)
-    creators = {
-        "untrained": State(),
-        "reader model only": State(games=full.games, round=full.round),
-        "notes only": State(notes=full.notes),
-        "trained": State(games=full.games, notes=full.notes),
-    }
+    """Did learning help? Repeat the training on other days, then test every creator.
+
+    One training run can be lucky or unlucky. Several show what the method does.
+    """
+    creators = [trained(out)]
+    for i, days in enumerate(plan.repeats, 2):
+        print(f"\nTraining run {i}")
+        folder = out / "compare" / f"training-{i}"
+        creators.append(train(plan, out, days, folder, **options))
+    jobs = []
+    for day in plan.test:
+        for copy in range(COPIES["trained"] * len(creators)):
+            jobs.append(("untrained", 0, copy, day, State()))
+        for n, c in enumerate(creators, 1):
+            blank = State(games=c.games, round=c.round)
+            for arm, state in (("reader model only", blank), ("trained", c)):
+                for copy in range(COPIES[arm]):
+                    jobs.append(
+                        (arm, n, copy, day, state.model_copy(update={"used": ()}))
+                    )
 
     def one(job):
-        arm, day = job
-        folder = out / "compare" / arm.replace(" ", "-") / str(day)
-        return run_day(day, f"{arm}-{day}", creators[arm], out, folder, **dict(options))
+        arm, n, copy, day, state = job
+        name = f"{arm.replace(' ', '-')}-{n}-{copy + 1}"
+        folder = out / "compare/puzzles" / str(day) / name
+        return run_day(day, f"{name}-{day}", state, out, folder, copy, **options)
 
-    jobs = [(arm, day) for day in plan.test for arm in ARMS]
-    with ThreadPoolExecutor(3) as pool:
-        results = dict(zip(jobs, pool.map(one, jobs)))
-    report = {"days": [str(d) for d in plan.test], "arms": {}}
+    results = []
+    with ThreadPoolExecutor(4) as pool:
+        for job, result in zip(jobs, pool.map(one, jobs)):
+            results.append((job, result))
+            if len(results) % 20 == 0:
+                print(f"{len(results)} of {len(jobs)} puzzles played", flush=True)
+    report = weigh(results, plan.test, len(creators))
+    write(out / "compare/summary.json", report)
+    return report
 
-    def misses_by_day(arm):
+
+def weigh(results, days, trainings):
+    """Compare the creators day by day, with a range for the average difference."""
+
+    def games(arm, day=None, n=None):
         return [
-            sum(map(gap, scores_of(results[arm, d]).values())) / 3 for d in plan.test
+            (scores_of(r)[who], r["expected"][who])
+            for (a, k, _, d, _), r in results
+            for who in LIMITS
+            if a == arm and day in (None, d) and n in (None, k)
         ]
 
-    baseline = misses_by_day(ARMS[0])
-    for arm in ARMS:
-        rows = [results[arm, day] for day in plan.test]
-        scores = [s for r in rows for s in scores_of(r).values()]
-        misses = [abs(scores_of(r)[w] - r["expected"][w]) for r in rows for w in LIMITS]
-        report["arms"][arm] = {
-            **summarise(scores),
-            "mean_score": round(sum(scores) / len(scores), 2),
-            "mean_surprise": round(sum(misses) / len(misses), 2),
+    measures = {
+        "miss": lambda s, e: gap(s),
+        "forecast_error": lambda s, e: abs(s - e),
+    }
+
+    def average(measure, *which):
+        rows = games(*which)
+        return sum(measures[measure](*g) for g in rows) / len(rows)
+
+    report = {"days": [str(d) for d in days], "trainings": trainings, "arms": {}}
+    for arm in ("untrained", *COPIES):
+        rows = games(arm)
+        a = report["arms"][arm] = {
+            "games": len(rows),
+            "hits": sum(gap(s) == 0 for s, _ in rows),
+            "average_score": round(sum(s for s, _ in rows) / len(rows), 2),
+            **{m: round(average(m, arm), 2) for m in measures},
         }
-        a = report["arms"][arm]
-        if arm != ARMS[0]:
-            gains = [b - m for b, m in zip(baseline, misses_by_day(arm))]
-            a["improvement"] = round(sum(gains) / len(gains), 2)
-            a["interval"] = interval(gains)
-        change = (
-            f", closer by {a['improvement']} {a['interval']}" if arm != ARMS[0] else ""
-        )
+        if arm != "untrained":
+            for m in measures:
+                gains = [average(m, "untrained", d) - average(m, arm, d) for d in days]
+                a[f"{m}_reduced_by"] = round(sum(gains) / len(gains), 2)
+                a[f"{m}_reduced_range"] = interval(gains)
+            a["by_training"] = [
+                round(average("miss", "untrained") - average("miss", arm, None, n), 2)
+                for n in range(1, trainings + 1)
+            ]
         print(
-            f"{arm:<18} on target {a['hits']}/{a['games']}, "
-            f"average miss {a['mean_gap']}{change}",
+            f"{arm:<18} on target {a['hits']}/{a['games']}, average miss {a['miss']},"
+            f" forecast error {a['forecast_error']}",
             flush=True,
         )
-    write(out / "compare/summary.json", report)
     return report
 
 

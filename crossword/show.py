@@ -91,8 +91,10 @@ if (D.log.length) {
     list('Notes added', e.notes_added); list('Notes dropped', e.notes_dropped) });
 }
 if (D.compare) {
-  L.append(el('h2', 'Did learning help?'), el('p', `Four versions of the creator on the same ${D.compare.days.length} unseen days.`, 'soft'));
-  const box = el('div', null, 'scroll'); box.append(table(['Creator', 'On target', 'Average miss from 5–6', 'Average score'], Object.entries(D.compare.arms).map(([k, a]) => [k, `${a.hits} of ${a.games}`, a.mean_gap.toFixed(2), a.mean_score.toFixed(2)]))); L.append(box);
+  const C = D.compare, best = C.arms.trained, range = r => `${r[0]} to ${r[1]}`;
+  L.append(el('h2', 'Did learning help?'), el('p', `The whole five-round training was repeated ${C.trainings} times on different days. Every creator then wrote puzzles for the same ${C.days.length} unseen days.`, 'soft'));
+  const box = el('div', null, 'scroll'); box.append(table(['Creator', 'Games on target', 'Average miss from 5–6', 'Error in predicting scores'], Object.entries(C.arms).map(([k, a]) => [k, `${a.hits} of ${a.games} (${Math.round(100 * a.hits / a.games)}%)`, a.miss.toFixed(2), a.forecast_error.toFixed(2)]))); L.append(box);
+  L.append(el('p', `Learning cut the average miss by ${best.miss_reduced_by} words (95% range ${range(best.miss_reduced_range)}) and the prediction error by ${best.forecast_error_reduced_by} (95% range ${range(best.forecast_error_reduced_range)}).`));
 }
 open(0);
 </script>

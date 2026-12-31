@@ -1,0 +1,21 @@
+# The official experiment. All dates are in India time and are used only once.
+# None of them was seen while the engine was being built.
+
+# Five training rounds. The final puzzles come from the creator trained here.
+training = [2026-12-06, 2026-12-07, 2026-12-08, 2026-12-09, 2026-12-10]
+
+# The whole training again on other days, to see how much depends on luck.
+repeats = [
+    [2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-11],
+    [2026-11-29, 2026-12-13, 2026-12-25, 2026-12-26, 2026-12-29],
+]
+
+# Every creator writes puzzles for these days. Nobody learns from them.
+test = [
+    2026-11-11, 2026-11-12, 2026-11-13, 2026-11-14, 2026-11-15, 2026-11-16,
+    2026-11-18, 2026-11-19, 2026-11-20, 2026-11-22, 2026-11-23, 2026-11-24,
+]
+
+# The three puzzles to submit, including the day before submission.
+final = [2026-12-31, 2027-01-01, 2027-01-02]
+submission = 2027-01-03

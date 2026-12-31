@@ -5,7 +5,15 @@ from datetime import date
 
 from check_puzzle import check
 from crossword.coach import MAX_NOTES, reflect, study
-from crossword.creator import compose, draft, finish, ground, review, trial
+from crossword.creator import (
+    compose,
+    draft,
+    finish,
+    gather,
+    ground,
+    review,
+    trial,
+)
 from crossword.grid import layouts, number
 from crossword.learner import Clue, ReaderModel
 from crossword.models import LIMITS, TOPICS, Article, Attempt, Candidate, Play
@@ -215,6 +223,57 @@ class TrialTests(unittest.TestCase):
 
         [got] = trial(POOL[:1], [article(0)], Client(solve))
         self.assertEqual(sum(sum(t) for t in got.trials.values()), 3 * 0.5)
+
+
+class GatherTests(unittest.TestCase):
+    """One day's clues, topped up when the review leaves a subject too thin."""
+
+    def gather(self, reject):
+        self.drafts = []
+
+        def reply(prompt):
+            rows = json.loads(prompt[prompt.rindex("[{") :])
+            if "body" in rows[0]:
+                self.drafts.append(prompt)
+                second = "Do not use these answers again" in prompt
+                return [
+                    {
+                        "source": a["source"],
+                        "answer": a["body"].split()[1 if second else 0],
+                        "fame": "3",
+                        **{
+                            v: f"A {v} hint for this story"
+                            for v in ("easy", "medium", "hard")
+                        },
+                    }
+                    for a in rows
+                ]
+            return [
+                {"id": e["id"], "fun": "3", "drop": "", "verdict": reject(e)}
+                for e in rows
+            ]
+
+        days = [
+            article(i, f"Item {i}", f"{ANSWERS[i]} {ANSWERS[i + 15]} spoke.")
+            for i in range(15)
+        ]
+        return gather(days, (), Client(reply))
+
+    def test_a_healthy_day_needs_one_round_of_drafting(self):
+        self.assertEqual(len(self.gather(lambda e: "ok")), 15)
+        self.assertEqual(len(self.drafts), 3)
+
+    def test_a_subject_wiped_out_by_the_review_gets_new_clues(self):
+        sports = set(ANSWERS[0:15:3])
+        pool = self.gather(lambda e: "unsafe" if e["answer"] in sports else "ok")
+        fresh = {c.answer for c in pool if c.topic == "sports"}
+        self.assertEqual(fresh, set(ANSWERS[15:30:3]))
+        self.assertGreater(len(self.drafts), 3)
+
+    def test_ordinary_politics_is_not_unsafe(self):
+        client = Client([{"id": "0", "verdict": "ok", "drop": "", "fun": "3"}])
+        review(POOL[:1], client)
+        self.assertIn("Ordinary politics", client.prompts[0])
 
 
 def believer(rate):

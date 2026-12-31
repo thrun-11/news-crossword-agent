@@ -18,6 +18,7 @@ from tests.test_creator import ANSWERS, article
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = Plan(
     training=[date(2026, 12, i) for i in range(1, 6)],
+    repeats=[[date(2026, 11, i) for i in range(1, 6)]],
     test=[date(2026, 12, i) for i in (6, 7)],
     final=[date(2026, 12, i) for i in (8, 9, 10)],
     submission=date(2026, 12, 11),
@@ -26,7 +27,7 @@ PLAN = Plan(
 
 def words_for(day):
     """Different answers each day, because the creator never repeats one."""
-    shift = (day.day * 7) % 26
+    shift = (day.day * 7 + day.month) % 26
     return [
         "".join(chr((ord(c) - 65 + shift * (k % 2)) % 26 + 65) for k, c in enumerate(a))
         for a in ANSWERS
@@ -105,7 +106,7 @@ class RunTests(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.out = Path(cls.tmp.name)
-        for day in PLAN.training + PLAN.test + PLAN.final:
+        for day in PLAN.training + PLAN.repeats[0] + PLAN.test + PLAN.final:
             stories = [
                 article(
                     i, f"{w} opens venue{i} near district{i}", f"Marker{i}."
@@ -120,6 +121,7 @@ class RunTests(unittest.TestCase):
         with (
             patch("crossword.runner.Gateway", return_value=cls.world),
             patch("crossword.runner.SEARCH", 20),
+            patch("crossword.runner.COPIES", {"reader model only": 1, "trained": 2}),
             redirect_stdout(io.StringIO()) as cls.printed,
         ):
             cls.state = train(PLAN, cls.out)
@@ -181,16 +183,20 @@ class RunTests(unittest.TestCase):
         self.assertEqual(len(used), 64)
         self.assertEqual(len(set(used)), 64)
 
-    def test_comparison_separates_the_two_kinds_of_learning(self):
+    def test_comparison_repeats_training_and_reports_uncertainty(self):
         arms = self.comparison["arms"]
-        self.assertEqual(
-            set(arms), {"untrained", "reader model only", "notes only", "trained"}
-        )
-        self.assertTrue(all(a["games"] == 6 for a in arms.values()))
-        self.assertGreater(arms["trained"]["hits"], arms["untrained"]["hits"])
-        low, high = arms["trained"]["interval"]
-        self.assertTrue(low <= arms["trained"]["improvement"] <= high)
-        self.assertGreater(arms["trained"]["improvement"], 0)
+        self.assertEqual(set(arms), {"untrained", "reader model only", "trained"})
+        self.assertEqual(self.comparison["trainings"], 2)
+        # Two days, three readers: a fair number of games on each side.
+        self.assertEqual(arms["untrained"]["games"], arms["trained"]["games"])
+        self.assertEqual(arms["trained"]["games"], 2 * 3 * 2 * 2)
+        trained = arms["trained"]
+        self.assertGreater(trained["hits"], arms["untrained"]["hits"])
+        self.assertLess(trained["forecast_error"], arms["untrained"]["forecast_error"])
+        low, high = trained["miss_reduced_range"]
+        self.assertTrue(low <= trained["miss_reduced_by"] <= high)
+        self.assertGreater(trained["miss_reduced_by"], 0)
+        self.assertEqual(len(trained["by_training"]), 2)
 
     def test_the_page_shows_the_run_and_cannot_be_broken_by_news_text(self):
         page = build(self.out)
@@ -231,7 +237,7 @@ class RunTests(unittest.TestCase):
 
 class PlanTests(unittest.TestCase):
     def test_the_example_plan_is_valid(self):
-        load_plan(ROOT / "run.example.toml")
+        load_plan(ROOT / "plan.toml")
 
     def test_rejects_reused_or_misplaced_dates(self):
         good = PLAN.model_dump()
@@ -239,6 +245,8 @@ class PlanTests(unittest.TestCase):
             {"training": PLAN.training[:4]},
             {"final": PLAN.training[:1] + PLAN.final[1:]},
             {"test": PLAN.final[:1]},
+            {"repeats": [PLAN.training]},
+            {"repeats": [PLAN.repeats[0][:4]]},
             {"submission": date(2026, 12, 12)},
         ):
             with self.assertRaises(ValueError):

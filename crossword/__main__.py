@@ -37,7 +37,7 @@ def main():
                 "--trained", action="store_true", help="Use what training taught it"
             )
         elif name != "show":
-            cmd.add_argument("--plan", type=Path, default=Path("run.example.toml"))
+            cmd.add_argument("--plan", type=Path, default=Path("plan.toml"))
     args = parser.parse_args()
     try:
         run(args)

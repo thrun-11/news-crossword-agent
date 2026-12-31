@@ -107,7 +107,7 @@ def number(placed):
     return Solution(grid, tuple(words), tuple(chosen))
 
 
-def layouts(pool, seed, want=200, topics=3):
+def layouts(pool, seed, want=200, topics=3, effort=1):
     """Yield distinct layouts, each using eight stories and enough subjects."""
     rnd = Random(seed)
     by_letter = defaultdict(list)
@@ -151,13 +151,13 @@ def layouts(pool, seed, want=200, topics=3):
 
     if not pool:
         return
-    for _ in range(want * 6):
+    for _ in range(want * 6 * effort):
         if len(seen) >= want:
             return
         cand = rnd.choice(pool)
         size = len(cand.answer)
         first = Placement(rnd.randint(1, 7), rnd.randint(0, SIZE - size), 0, cand)
-        if done := extend(place({}, first), [first], [40]):
+        if done := extend(place({}, first), [first], [40 * effort]):
             key = frozenset((p.row, p.col, p.d, p.candidate.answer) for p in done)
             if key not in seen:
                 seen.add(key)
