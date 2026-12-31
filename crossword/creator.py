@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from random import Random
 
 from .grid import layouts, number
-from .learner import Clue, on_target
+from .learner import Clue, on_target, score_chances
 from .models import CREATOR_MODEL, CRITIC_MODEL, LEVELS, LIMITS, TOPICS, Candidate, Word
 
 # A puzzle is meant to be fun. Skip stories about death, violence and crime.
@@ -34,6 +34,17 @@ verdict: "unsafe" if the topic is grim, insulting, or a religious or political r
 fun: how much a solver would enjoy the best wording, from "1" (dull) to "5" (delightful).
 easy, medium, hard: for each wording, imagine 10 ordinary Indian news readers who read this morning's news and now solve from memory without the paper. Write how many would give exactly this answer, from "0" to "10". Consider how well known it is, how clearly the clue points to it, spelling traps and close alternatives. Write "x" instead to remove a wording that is missing, untrue, unsupported by the evidence and not common knowledge, that could have run on any other day because it is not about the story, that asks for part of a name without saying which part, or that reads badly.
 Return JSON with items, one object per entry, with string fields id, verdict, fun, easy, medium, hard. Entries:
+"""
+
+
+PROOF = """You are the last proofreader of a news crossword before it is printed. For each entry read the clue as a solver would, then compare it with the answer and the evidence.
+Set problem to one of:
+"wrong target" if the clue actually asks for something or someone other than the answer.
+"not news" if the clue is only general knowledge and never refers to the event in the story.
+"false" if it states something the evidence contradicts, or a detail you know is untrue.
+"unclear" if it is ungrammatical, or asks for part of a name without saying which part.
+"none" if it is fit to print. Most entries are fit to print. Do not object to a clue only because it is easy or hard.
+Return JSON with items, one object per entry, with string fields id, problem, why (at most 12 words). Entries:
 """
 
 
@@ -265,8 +276,77 @@ def compose(pool, model, seed, want=160, used=()):
         clues=tuple(o[v] for o, v in zip(options, levels)),
         evidence=tuple(c.evidence for c in s.candidates),
         forecast={
-            who: round(sum(chance[i][v][r] for i, v in enumerate(levels)), 2)
-            for r, who in enumerate(LIMITS)
+            who: round(
+                sum(
+                    n * p
+                    for n, p in enumerate(
+                        score_chances(
+                            [chance[i][v][r] for i, v in enumerate(levels)], limit
+                        )
+                    )
+                ),
+                2,
+            )
+            for r, (who, limit) in enumerate(LIMITS.items())
         },
         on_target=round(value, 3),
     )
+
+
+def finish(pool, model, seed, want, used, client):
+    """Compose, proofread, and swap out any clue that fails, a few times at most."""
+    approved = set()
+    for attempt in range(4):
+        made = compose(pool, model, seed + attempt * 100, want, used)
+        chosen = [
+            (w, c.level, text)
+            for w, c, text in zip(made.words, made.clues, made.evidence)
+            if w.clue not in approved
+        ]
+        if not chosen:
+            return made
+        rows = client.ask(
+            f"proof-{attempt + 1}",
+            PROOF
+            + json.dumps(
+                [
+                    {
+                        "id": str(i),
+                        "answer": w.answer,
+                        "clue": w.clue,
+                        "headline": w.source.title,
+                        "evidence": text,
+                    }
+                    for i, (w, _, text) in enumerate(chosen)
+                ],
+                ensure_ascii=False,
+            ),
+            ("id", "problem", "why"),
+            model=CREATOR_MODEL,
+            thinking=False,
+            limit=3000,
+        )
+        faults = {r["id"] for r in rows if r["problem"].strip().lower() != "none"}
+        failed = {
+            (w.answer, w.source.url, level)
+            for i, (w, level, _) in enumerate(chosen)
+            if str(i) in faults
+        }
+        if not failed:
+            return made
+        approved |= {w.clue for i, (w, *_) in enumerate(chosen) if str(i) not in faults}
+        remaining = []
+        for c in pool:
+            clues = {
+                v: t
+                for v, t in c.clues.items()
+                if (c.answer, c.source.url, v) not in failed
+            }
+            if clues:
+                remaining.append(c.model_copy(update={"clues": clues}))
+        try:
+            compose(remaining, model, seed, 1, used)
+        except ValueError:
+            return made  # Too little left to replace it with.
+        pool = remaining
+    return made

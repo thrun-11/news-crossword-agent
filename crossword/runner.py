@@ -9,12 +9,13 @@ from pathlib import Path
 from pydantic import model_validator
 
 from .coach import reflect
-from .creator import compose, draft, review
+from .creator import draft, finish, review
 from .learner import Clue, ReaderModel
 from .llm import Gateway
 from .models import LIMITS, MODELS, Puzzle, Record
 from .news import collect
 from .referee import play, verify
+from .show import build
 from .storage import digest, read, write
 
 SEED = 42
@@ -48,11 +49,13 @@ class State(Record):
 
     round: int = 0
     notes: tuple[str, ...] = ()
-    games: tuple[tuple[str, tuple, bool], ...] = ()
+    games: tuple[tuple[str, tuple, bool, int], ...] = ()
     used: tuple[str, ...] = ()
 
     def model(self):
-        return ReaderModel([(who, Clue(*c), ok) for who, c, ok in self.games])
+        return ReaderModel(
+            [(who, Clue(*c), ok, self.round - n) for who, c, ok, n in self.games]
+        )
 
 
 def load_plan(file):
@@ -108,7 +111,9 @@ def run_day(day, name, state, out, folder, **options):
     articles = collect(day, out / "news" / str(day), news_dir)
     client = Gateway(out / "replies" / str(day), **options)
     pool = review(draft(articles, state.notes, client), client)
-    made = compose(pool, state.model(), SEED + day.toordinal(), SEARCH, used=state.used)
+    made = finish(
+        pool, state.model(), SEED + day.toordinal(), SEARCH, state.used, client
+    )
     with ThreadPoolExecutor(len(LIMITS)) as readers:
         plays = tuple(
             readers.map(lambda who: play(made.words, articles, who, client), LIMITS)
@@ -144,7 +149,7 @@ def learn(state, result, client):
     """Turn one round of play into a better creator."""
     made = Made(result)
     games = [
-        (game.persona, tuple(clue), attempt.guess == word.answer)
+        (game.persona, tuple(clue), attempt.guess == word.answer, state.round + 1)
         for game in made.puzzle.plays
         for attempt in game.attempts
         for word, clue in zip(made.words, made.clues)
@@ -261,7 +266,7 @@ def compare(plan, out, **options):
     full = trained(out)
     creators = {
         "untrained": State(),
-        "reader model only": State(games=full.games),
+        "reader model only": State(games=full.games, round=full.round),
         "notes only": State(notes=full.notes),
         "trained": State(games=full.games, notes=full.notes),
     }
@@ -295,18 +300,15 @@ def compare(plan, out, **options):
 
 def run(args):
     out = args.out
+    if args.command == "show":
+        print(f"Open {build(out)}")
+        return
     options = dict(key_file=args.key_file, news_dir=args.news_dir, offline=args.offline)
     if args.command == "try":
         state = trained(out) if args.trained else State()
         kind = "trained" if args.trained else "untrained"
-        r = run_day(
-            args.date,
-            f"try-{args.date}",
-            state,
-            out,
-            out / "try" / kind / str(args.date),
-            **options,
-        )
+        folder = out / "try" / kind / str(args.date)
+        r = run_day(args.date, f"try-{args.date}", state, out, folder, **options)
         for w in r["puzzle"]["words"]:
             print(f"  {w['id']:<4}{w['answer']:<11}{w['clue']}")
         print("  solved", scores_of(r), "expected", r["expected"])
@@ -323,3 +325,4 @@ def run(args):
     {"train": train, "final": final, "compare": compare}[args.command](
         plan, out, **options
     )
+    print(f"\nOpen {build(out)} to play the puzzles and see what was learned")

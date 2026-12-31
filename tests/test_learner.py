@@ -89,6 +89,14 @@ class ReaderModelTests(unittest.TestCase):
         self.assertAlmostEqual(m.chance("sports_fan", clue(odds=1)), 0.5, delta=0.1)
         self.assertGreater(m.chance("sports_fan", clue(odds=9)), 0.85)
 
+    def test_recent_rounds_count_for_more(self):
+        """The writing improves, so an early disaster should stop weighing on it."""
+        early = [("sports_fan", clue(), False, 4)] * 20
+        late = [("sports_fan", clue(), True, 0)] * 20
+        chance = ReaderModel(early + late).chance("sports_fan", clue())
+        flat = [(who, c, ok, 0) for who, c, ok, _ in early + late]
+        self.assertGreater(chance, ReaderModel(flat).chance("sports_fan", clue()) + 0.1)
+
     def test_stays_cautious_with_little_evidence(self):
         few = ReaderModel([("sports_fan", clue(), True)] * 2)
         many = ReaderModel([("sports_fan", clue(), True)] * 40)

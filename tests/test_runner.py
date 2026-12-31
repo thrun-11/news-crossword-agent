@@ -11,6 +11,7 @@ from unittest.mock import patch
 from check_puzzle import check
 from crossword.models import CREATOR_MODEL, CRITIC_MODEL, PLAYER_MODEL
 from crossword.runner import Plan, State, compare, final, load_plan, train
+from crossword.show import build
 from crossword.storage import read, write
 from tests.test_creator import ANSWERS, article
 
@@ -67,6 +68,10 @@ class World:
             dict(id=e["id"], verdict="ok", fun="3", easy="5", medium="5", hard="5")
             for e in json.loads(prompt[prompt.rindex("[{") :])
         ]
+
+    def proof(self, prompt):
+        entries = json.loads(prompt[prompt.rindex("[{") :])
+        return [dict(id=e["id"], problem="none", why="") for e in entries]
 
     def recall(self, prompt):
         return [dict(kind="full", memory="A vague memory")]
@@ -141,7 +146,8 @@ class RunTests(unittest.TestCase):
 
     def test_it_discovers_that_plain_wording_gets_solved(self):
         first, last = self.log()[0], self.log()[-1]
-        self.assertEqual(set(first["expected"].values()), {4.0})
+        sports, film, affairs = first["expected"].values()
+        self.assertTrue(3 < sports < film < affairs < 4)  # Coin flips, minus quitting.
         self.assertEqual(last["learned"][0]["what"], "wording meant to be easy")
         plain = "easy"
         self.assertGreater(last["wordings_used"][plain], 3)
@@ -175,6 +181,23 @@ class RunTests(unittest.TestCase):
         self.assertTrue(all(a["games"] == 6 for a in arms.values()))
         self.assertGreater(arms["trained"]["hits"], arms["untrained"]["hits"])
 
+    def test_the_page_shows_the_run_and_cannot_be_broken_by_news_text(self):
+        page = build(self.out)
+        text = page.read_text()
+        data = json.loads(
+            re.search(r'type="application/json">(.*?)</script>', text, re.S)[1]
+        )
+        self.assertEqual(
+            [p["puzzle_id"] for p in data["puzzles"]], ["final-1", "final-2", "final-3"]
+        )
+        self.assertEqual(len(data["log"]), 5)
+        self.assertEqual(set(data["compare"]["arms"]), set(self.comparison["arms"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            puzzle = read(self.out / "final/final-1.json")
+            puzzle["words"][0]["clue"] = "</script><script>alert(1)</script>"
+            write(Path(tmp) / "final/final-1.json", puzzle)
+            self.assertNotIn("<script>alert", build(Path(tmp)).read_text())
+
     def test_the_player_never_sees_what_the_creator_knows(self):
         answers = {w for d in PLAN.training for w in words_for(d)}
         for label, model, prompt in self.world.calls:
@@ -187,7 +210,9 @@ class RunTests(unittest.TestCase):
         used = {}
         for label, model, _ in self.world.calls:
             used.setdefault(label.split("-")[0], set()).add(model)
-        self.assertEqual(used["draft"] | used["reflect"], {CREATOR_MODEL})
+        self.assertEqual(
+            used["draft"] | used["proof"] | used["reflect"], {CREATOR_MODEL}
+        )
         self.assertEqual(used["review"], {CRITIC_MODEL})
         self.assertEqual(used["recall"] | used["turn"], {PLAYER_MODEL})
 

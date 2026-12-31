@@ -1,9 +1,10 @@
+import json
 import unittest
 from datetime import date
 
 from check_puzzle import check
 from crossword.coach import MAX_NOTES, reflect, study
-from crossword.creator import compose, draft, ground, review
+from crossword.creator import compose, draft, finish, ground, review
 from crossword.grid import layouts, number
 from crossword.learner import LIMITS, Clue, ReaderModel
 from crossword.models import TOPICS, Article, Attempt, Candidate, Play
@@ -212,6 +213,43 @@ class ComposeTests(unittest.TestCase):
             self.assertIn(f"A {c.level} hint", w.clue)
             self.assertEqual(c.size, len(w.answer))
             self.assertGreaterEqual(c.crossings, 1)
+
+
+class ProofreadTests(unittest.TestCase):
+    """A last look at the chosen clues, with a replacement for any that fail."""
+
+    def finish(self, faulty):
+        self.seen = []
+
+        def reply(prompt):
+            entries = json.loads(prompt[prompt.rindex("[{") :])
+            self.seen.append([e["answer"] for e in entries])
+            return [
+                {"id": e["id"], "problem": faulty(e), "why": "A reason"}
+                for e in entries
+            ]
+
+        return finish(POOL, ReaderModel([]), 1, 10, (), Client(reply))
+
+    def test_good_puzzles_pass_straight_through(self):
+        first = compose(POOL, ReaderModel([]), 1, 10)
+        self.assertEqual(self.finish(lambda e: "none").words, first.words)
+        self.assertEqual(len(self.seen), 1)
+
+    def test_a_faulty_clue_is_replaced(self):
+        bad = compose(POOL, ReaderModel([]), 1, 10).words[0].clue
+        done = self.finish(lambda e: "wrong target" if e["clue"] == bad else "none")
+        self.assertNotIn(bad, [w.clue for w in done.words])
+        self.assertGreater(len(self.seen), 1)
+
+    def test_approved_clues_are_not_read_twice(self):
+        bad = compose(POOL, ReaderModel([]), 1, 10).words[0].clue
+        self.finish(lambda e: "false" if e["clue"] == bad else "none")
+        self.assertLessEqual(len(self.seen[1]), 8)
+        self.assertFalse(set(self.seen[0][1:]) & set(self.seen[1]))
+
+    def test_an_impossible_proofreader_cannot_stop_the_presses(self):
+        self.assertEqual(len(self.finish(lambda e: "unclear").words), 8)
 
 
 class CoachTests(unittest.TestCase):

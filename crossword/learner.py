@@ -21,7 +21,8 @@ FEATURES = (
     "longer answer",
     "reviewer expects it to be solved",
 )
-PRIOR = 1.0  # Expected size of a weight. Small enough to need real evidence.
+PRIOR = 0.7  # Expected size of a weight. Small enough to need real evidence.
+FADE = 0.7  # Each round, older games count 30% less, because the writing changes.
 
 
 class Clue(NamedTuple):
@@ -75,21 +76,27 @@ def inverse(m):
 
 class ReaderModel:
     def __init__(self, observations):
-        """Each observation is (reader, clue, solved). Untried clues are left out."""
+        """Each observation is (reader, clue, solved, rounds ago).
+
+        Clues a reader never reached are left out. They say nothing about difficulty.
+        """
         n = len(FEATURES)
-        data = [(describe(who, c), float(ok)) for who, c, ok in observations]
+        data = [
+            (describe(who, c), float(ok), FADE ** (age[0] if age else 0))
+            for who, c, ok, *age in observations
+        ]
         self.count = len(data)
         w = [0.0] * n
         for _ in range(30):
             slope = [-x / PRIOR**2 for x in w]
             curve = [[(i == j) / PRIOR**2 for j in range(n)] for i in range(n)]
-            for x, y in data:
+            for x, y, share in data:
                 p = sigmoid(dot(w, x))
                 for i in range(n):
                     if x[i]:
-                        slope[i] += (y - p) * x[i]
+                        slope[i] += share * (y - p) * x[i]
                         for j in range(n):
-                            curve[i][j] += p * (1 - p) * x[i] * x[j]
+                            curve[i][j] += share * p * (1 - p) * x[i] * x[j]
             spread = inverse(curve)
             step = [dot(row, slope) for row in spread]
             w = [a + b for a, b in zip(w, step)]

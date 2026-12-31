@@ -15,6 +15,7 @@ def main():
         ("final", "Make three puzzles from unseen days with the creator frozen"),
         ("compare", "Play four versions of the creator on the same unseen days"),
         ("try", "Make and play one puzzle for any date"),
+        ("show", "Build a web page to play the puzzles and see what was learned"),
     ):
         cmd = commands.add_parser(name, help=text)
         cmd.add_argument("--out", type=Path, default=Path("runs"))
@@ -35,7 +36,7 @@ def main():
             cmd.add_argument(
                 "--trained", action="store_true", help="Use what training taught it"
             )
-        else:
+        elif name != "show":
             cmd.add_argument("--plan", type=Path, default=Path("run.example.toml"))
     args = parser.parse_args()
     try:
