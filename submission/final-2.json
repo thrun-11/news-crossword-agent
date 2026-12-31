@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-2",
+  "news_date": "2026-12-28",
+  "grid": [
+    "########G",
+    "##VARMA#I",
+    "N###A###N",
+    "E###J#I#N",
+    "T##SYDNEY",
+    "F###A#D##",
+    "L##N##I##",
+    "INSTAGRAM",
+    "X##A##A##"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "GINNY",
+      "clue": "Harry Potter's red-haired Weasley sister recast for HBO Season 2",
+      "topic": "entertainment",
+      "source": {
+        "title": "Harry Potter Series: Why has HBO cast a new Ginny Weasley for Season 2?",
+        "url": "https://www.thestatesman.com/entertainment/harry-potter-series-why-has-hbo-cast-a-new-ginny-weasley-for-season-2-1503679350.html",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "VARMA",
+      "clue": "Tilak, Iyer's partner in a 91-run fourth-wicket stand",
+      "topic": "sports",
+      "source": {
+        "title": "Class always tells in the end: Gavaskar backs Iyer after return to form",
+        "url": "https://www.thestatesman.com/sports/class-always-tells-in-the-end-gavaskar-backs-iyer-after-return-to-form-1503679732.html",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "RAJYA",
+      "clue": "BJP members of this upper house whipped to attend tomorrow",
+      "topic": "current_affairs",
+      "source": {
+        "title": "BJP issues whip to its Lok Sabha members to remain present in the House throughout the day",
+        "url": "https://newsonair.gov.in/bjp-issues-whip-to-its-lok-sabha-members-to-remain-present-in-the-house-throughout-the-day/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "NETFLIX",
+      "clue": "Sukesh Chandrashekhar threatens to sue this streaming giant",
+      "topic": "entertainment",
+      "source": {
+        "title": "Sukesh Chandrashekhar threatens to sue Netflix over documentary, calls his portrayal misleading",
+        "url": "https://www.thestatesman.com/entertainment/sukesh-chandrashekhar-threatens-to-sue-netflix-over-documentary-calls-his-portrayal-misleading-1503679358.html",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "INDIRA",
+      "clue": "New Delhi Bhawan where Kharge raised Congress flag",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Congress President Mallikarjun Kharge extends greetings to all members of party",
+        "url": "https://newsonair.gov.in/congress-party-president-mallikarjun-kharge-extends-greetings-to-all-the-members-of-the-congress-party/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "SYDNEY",
+      "clue": "Australian city hosting Test that may be Steve Smith's last",
+      "topic": "sports",
+      "source": {
+        "title": "Is Steve Smith set to retire from Test cricket? Sydney Test against New Zealand could be his last: Report",
+        "url": "https://www.thestatesman.com/sports/is-steve-smith-set-to-retire-from-test-cricket-sydney-test-against-new-zealand-could-be-his-last-report-1503679662.html",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 7,
+      "col": 4,
+      "answer": "NTA",
+      "clue": "Agency releasing provisional answer keys for December's UGC-NET",
+      "topic": "current_affairs",
+      "source": {
+        "title": "NTA releases provisional answer keys for UGC-NET December 2026",
+        "url": "https://newsonair.gov.in/nta-releases-provisional-answer-keys-for-ugc-net-december-2026/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "INSTAGRAM",
+      "clue": "Platform where Gaurav and Arjun Chakraborty denied father's illness rumours",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Feluda’ star Sabyasachi Chakraborty is fine, family slams viral claims of serious illness",
+        "url": "https://www.thestatesman.com/entertainment/bengali_cinema/feluda-star-sabyasachi-chakraborty-is-fine-family-slams-viral-claims-of-serious-illness-1503679502.html",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "VARMA"
+        },
+        {
+          "word": "4D",
+          "guess": "NETFLIX"
+        },
+        {
+          "word": "6A",
+          "guess": "SYDNEY"
+        },
+        {
+          "word": "7D",
+          "guess": "NTA"
+        },
+        {
+          "word": "1D",
+          "guess": "GINNY"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "NETFLIX"
+        },
+        {
+          "word": "8A",
+          "guess": "INSTAGRAM"
+        },
+        {
+          "word": "7D",
+          "guess": "NTA"
+        },
+        {
+          "word": "1D",
+          "guess": "GINNY"
+        },
+        {
+          "word": "6A",
+          "guess": "SYDNEY"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "NETFLIX"
+        },
+        {
+          "word": "1D",
+          "guess": "GINNY"
+        },
+        {
+          "word": "5D",
+          "guess": "INDIRA"
+        },
+        {
+          "word": "6A",
+          "guess": "SYDNEY"
+        },
+        {
+          "word": "7D",
+          "guess": "NTA"
+        },
+        {
+          "word": "3D",
+          "guess": "RAJYA"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

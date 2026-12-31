@@ -1,0 +1,244 @@
+{
+  "puzzle_id": "baseline-3",
+  "news_date": "2026-12-30",
+  "grid": [
+    "PONGAL###",
+    "E#A####D#",
+    "N#T#C##U#",
+    "D#O#L##B#",
+    "U##PICHAI",
+    "LPG#N##I#",
+    "U###C####",
+    "MANDHANA#",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "PONGAL",
+      "clue": "Dhanush plans statewide gift distribution for this Tamil festival",
+      "topic": "entertainment",
+      "source": {
+        "title": "Amid political entry buzz, Dhanush plans statewide Pongal gift distribution across Tamil Nadu",
+        "url": "https://www.thestatesman.com/entertainment/southern_cinema/amid-political-entry-buzz-dhanush-plans-statewide-pongal-gift-distribution-across-tamil-nadu-1503680395.html",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "PENDULUM",
+      "clue": "Unsettling swinging object in 'Circle' first poster",
+      "topic": "entertainment",
+      "source": {
+        "title": "Kangana Ranaut, R Madhavan back together! ‘Circle’ first poster shows dark new avatar of popular on-screen pair",
+        "url": "https://www.thestatesman.com/entertainment/kangana-ranaut-r-madhavan-back-together-circle-first-poster-shows-dark-new-avatar-of-popular-on-screen-pair-1503680401.html",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "NATO",
+      "clue": "Military alliance Britain and France defied over Cuba strikes",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UK, France refuse to back US military action against Cuba",
+        "url": "https://newsonair.gov.in/uk-france-refuse-to-back-us-military-action-against-cuba/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "DUBAI",
+      "clue": "City hosting 24H endurance race where Ajith's team placed third",
+      "topic": "entertainment",
+      "source": {
+        "title": "Racer first, actor later? Ajith Kumar’s ‘Gladiators’ trailer shows a side of the star fans rarely see",
+        "url": "https://www.thestatesman.com/entertainment/southern_cinema/racer-first-actor-later-ajith-kumars-gladiators-trailer-shows-a-side-of-the-star-fans-rarely-see-1503680411.html",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "CLINCH",
+      "clue": "India aim to secure three-match series after opening win",
+      "topic": "sports",
+      "source": {
+        "title": "India, South Africa face off in third women’s T20I series decider this evening",
+        "url": "https://newsonair.gov.in/india-south-africa-face-off-in-third-womens-t20i-series-decider-this-evening/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "PICHAI",
+      "clue": "Sundar, Google CEO, set to testify on AI rules",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Top tech executives to testify before US House panel on AI regulations",
+        "url": "https://newsonair.gov.in/top-tech-executives-to-testify-before-us-house-panel-on-ai-regulations/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "LPG",
+      "clue": "Government dismissed reports of domestic cylinder price hike",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Government dismisses reports of hike in domestic LPG prices as misleading",
+        "url": "https://newsonair.gov.in/government-dismisses-reports-of-hike-in-domestic-lpg-prices-as-misleading/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "MANDHANA",
+      "clue": "Smriti, India Women's captain for South Africa series decider",
+      "topic": "sports",
+      "source": {
+        "title": "IND-W vs SA-W 3rd T20I: South Africa win toss, opt to bowl as India eye series win",
+        "url": "https://www.thestatesman.com/sports/ind-w-vs-sa-w-3rd-t20i-south-africa-win-toss-opt-to-bowl-as-india-eye-series-win-1503680545.html",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PONGAL"
+        },
+        {
+          "word": "4D",
+          "guess": "CLINCH"
+        },
+        {
+          "word": "7A",
+          "guess": "MANDHANA"
+        },
+        {
+          "word": "6A",
+          "guess": "LPG"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "LPG"
+        },
+        {
+          "word": "1A",
+          "guess": "PONGAL"
+        },
+        {
+          "word": "1D",
+          "guess": "PENDULUM"
+        },
+        {
+          "word": "3D",
+          "guess": "DUBAI"
+        },
+        {
+          "word": "2D",
+          "guess": "NATO"
+        },
+        {
+          "word": "5A",
+          "guess": "PICHAI"
+        },
+        {
+          "word": "7A",
+          "guess": "MANDHANA"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PONGAL"
+        },
+        {
+          "word": "5A",
+          "guess": "PICHAI"
+        },
+        {
+          "word": "6A",
+          "guess": "LPG"
+        },
+        {
+          "word": "2D",
+          "guess": "NATO"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

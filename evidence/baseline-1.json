@@ -1,0 +1,244 @@
+{
+  "puzzle_id": "baseline-1",
+  "news_date": "2026-12-27",
+  "grid": [
+    "#T##M####",
+    "SHAFALI#Y",
+    "#R##L###O",
+    "#O##K#P#G",
+    "#W#BINURA",
+    "#B##N#N##",
+    "#A###DEBT",
+    "#L#######",
+    "BLOOMBERG"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "THROWBALL",
+      "clue": "Sport whose 2026 International Cup began in Itanagar, India beating Bangladesh",
+      "topic": "sports",
+      "source": {
+        "title": "Throwball International Cup 2026 begins in Itanagar; India defeat Bangladesh in men’s and women’s categories",
+        "url": "https://newsonair.gov.in/throwball-international-cup-2026-begins-in-itanagar-india-defeat-bangladesh-in-mens-and-womens-categories/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "MALKIN",
+      "clue": "Robe-shop madam whose Diagon Alley scene returns in new Harry Potter series",
+      "topic": "entertainment",
+      "source": {
+        "title": "Harry Potter HBO series is bringing back the little details that made the books special",
+        "url": "https://www.thestatesman.com/entertainment/harry-potter-hbo-series-is-bringing-back-the-little-details-that-made-the-books-special-1503679053.html",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "SHAFALI",
+      "clue": "Verma's unbeaten 61 powered India's chase in Benoni T20I",
+      "topic": "sports",
+      "source": {
+        "title": "Women’s Cricket: India beat South Africa by 5 wickets in first T20I of 3-match series in Benoni",
+        "url": "https://newsonair.gov.in/india-defeat-south-africa-by-5-wickets-in-opening-match-of-womens-t20i-3-match-series/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "YOGA",
+      "clue": "Session the INS Ikshak crew held in Nacala before visiting an orphanage",
+      "topic": "current_affairs",
+      "source": {
+        "title": "INS Ikshak concludes port call at Mozambique’s Nacala",
+        "url": "https://newsonair.gov.in/ins-ikshak-concludes-port-call-at-mozambiques-nacala/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "PUNE",
+      "clue": "City hosting third T20I where Sooryavanshi reached 100 sixes",
+      "topic": "sports",
+      "source": {
+        "title": "Vaibhav Sooryavanshi creates history, becomes youngest to hit 100 T20 sixes in a year",
+        "url": "https://www.thestatesman.com/sports/vaibhav-sooryavanshi-creates-history-becomes-youngest-to-hit-100-t20-sixes-in-a-year-1503679242.html",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "BINURA",
+      "clue": "Sri Lankan pacer Fernando ruled out of final T20I against India",
+      "topic": "sports",
+      "source": {
+        "title": "Sri Lanka suffer double injury blow as Chameera, Binura Fernando ruled out of final T20I against India",
+        "url": "https://www.thestatesman.com/sports/sri-lanka-suffer-double-injury-blow-as-chameera-binura-fernando-ruled-out-of-final-t20i-against-india-1503679144.html",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 6,
+      "answer": "DEBT",
+      "clue": "Market segment where FPI outflows hit ₹3,949 crore in December",
+      "topic": "current_affairs",
+      "source": {
+        "title": "FPIs invest ₹31,958 crore in Indian equities in December so far",
+        "url": "https://newsonair.gov.in/fpis-invest-%e2%82%b931958-crore-in-indian-equities-in-december-so-far/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "BLOOMBERG",
+      "clue": "Media house in 2024 Supreme Court case with Zee, cited on takedowns",
+      "topic": "entertainment",
+      "source": {
+        "title": "Sukesh Chandrashekhar loses bid to pull Netflix documentary as Delhi HC says the material is already public",
+        "url": "https://www.thestatesman.com/entertainment/sukesh-chandrashekhar-loses-bid-to-pull-netflix-documentary-as-delhi-hc-says-the-material-is-already-public-1503679067.html",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "THROWBALL"
+        },
+        {
+          "word": "3A",
+          "guess": "SHAFALI"
+        },
+        {
+          "word": "5D",
+          "guess": "PUNE"
+        },
+        {
+          "word": "6A",
+          "guess": "BINURA"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "THROWBALL"
+        },
+        {
+          "word": "2D",
+          "guess": "MALKIN"
+        },
+        {
+          "word": "4D",
+          "guess": "CALL"
+        },
+        {
+          "word": "5D",
+          "guess": "BLOW"
+        },
+        {
+          "word": "6A",
+          "guess": "BINURA"
+        },
+        {
+          "word": "7A",
+          "guess": "FPIS"
+        },
+        {
+          "word": "8A",
+          "guess": "BLOOMBERG"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "THROWBALL"
+        },
+        {
+          "word": "7A",
+          "guess": "DEBT"
+        },
+        {
+          "word": "6A",
+          "guess": "BINURA"
+        },
+        {
+          "word": "4D",
+          "guess": "YOGA"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

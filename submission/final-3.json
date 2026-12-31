@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2026-12-30",
+  "grid": [
+    "#MANDHANA",
+    "#A#######",
+    "#CIRCLE##",
+    "#I##H##N#",
+    "#N#PICHAI",
+    "#T##N##N#",
+    "PONGAL#A#",
+    "#S#####K#",
+    "SHALINI##"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "MANDHANA",
+      "clue": "Smriti leads India Women in Potchefstroom T20I decider versus South Africa",
+      "topic": "sports",
+      "source": {
+        "title": "IND-W vs SA-W 3rd T20I: South Africa win toss, opt to bowl as India eye series win",
+        "url": "https://www.thestatesman.com/sports/ind-w-vs-sa-w-3rd-t20i-south-africa-win-toss-opt-to-bowl-as-india-eye-series-win-1503680545.html",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "MACINTOSH",
+      "clue": "Sarah, UK ambassador, questioned legality of US strikes on Cuba",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UK, France refuse to back US military action against Cuba",
+        "url": "https://newsonair.gov.in/uk-france-refuse-to-back-us-military-action-against-cuba/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "CIRCLE",
+      "clue": "Film reuniting Kangana Ranaut and R Madhavan, with dark first poster",
+      "topic": "entertainment",
+      "source": {
+        "title": "Kangana Ranaut, R Madhavan back together! ‘Circle’ first poster shows dark new avatar of popular on-screen pair",
+        "url": "https://www.thestatesman.com/entertainment/kangana-ranaut-r-madhavan-back-together-circle-first-poster-shows-dark-new-avatar-of-popular-on-screen-pair-1503680401.html",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "CHINA",
+      "clue": "Country that confirmed Dune 3 release date after Dalai Lama controversy",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Dune 3’ gets China release date confirmed after nearly two weeks of Dalai Lama controversy",
+        "url": "https://www.thestatesman.com/entertainment/hollywood/dune-3-gets-china-release-date-confirmed-after-nearly-two-weeks-of-dalai-lama-controversy-1503680417.html",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "NANAK",
+      "clue": "Sikh spiritual figure pictured with singer Guru Randhawa in AI image",
+      "topic": "entertainment",
+      "source": {
+        "title": "Guru Randhawa apologises after AI-generated picture with Guru Nanak sparks backlash",
+        "url": "https://www.thestatesman.com/entertainment/guru-randhawa-apologises-after-ai-generated-picture-with-guru-nanak-sparks-backlash-1503680319.html",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "PICHAI",
+      "clue": "Sundar, Google chief, to testify before US House panel on AI rules",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Top tech executives to testify before US House panel on AI regulations",
+        "url": "https://newsonair.gov.in/top-tech-executives-to-testify-before-us-house-panel-on-ai-regulations/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "PONGAL",
+      "clue": "Festival for which Dhanush plans statewide gift distribution in Tamil Nadu",
+      "topic": "entertainment",
+      "source": {
+        "title": "Amid political entry buzz, Dhanush plans statewide Pongal gift distribution across Tamil Nadu",
+        "url": "https://www.thestatesman.com/entertainment/southern_cinema/amid-political-entry-buzz-dhanush-plans-statewide-pongal-gift-distribution-across-tamil-nadu-1503680395.html",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "SHALINI",
+      "clue": "Ajith Kumar's wife who says his racing interest began at seven",
+      "topic": "entertainment",
+      "source": {
+        "title": "Racer first, actor later? Ajith Kumar’s ‘Gladiators’ trailer shows a side of the star fans rarely see",
+        "url": "https://www.thestatesman.com/entertainment/southern_cinema/racer-first-actor-later-ajith-kumars-gladiators-trailer-shows-a-side-of-the-star-fans-rarely-see-1503680411.html",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "MANDHANA"
+        },
+        {
+          "word": "4D",
+          "guess": "NANAK"
+        },
+        {
+          "word": "2A",
+          "guess": "CIRCLE"
+        },
+        {
+          "word": "3D",
+          "guess": "CHINA"
+        },
+        {
+          "word": "6A",
+          "guess": "PONGAL"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "PONGAL"
+        },
+        {
+          "word": "2A",
+          "guess": "CIRCLE"
+        },
+        {
+          "word": "3D",
+          "guess": "CHINA"
+        },
+        {
+          "word": "4D",
+          "guess": "NANAK"
+        },
+        {
+          "word": "7A",
+          "guess": "SHALINI"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "5A",
+          "guess": "PICHAI"
+        },
+        {
+          "word": "3D",
+          "guess": "CHINA"
+        },
+        {
+          "word": "2A",
+          "guess": "CIRCLE"
+        },
+        {
+          "word": "6A",
+          "guess": "PONGAL"
+        },
+        {
+          "word": "4D",
+          "guess": "NANAK"
+        },
+        {
+          "word": "1D",
+          "guess": "MACINTOSH"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

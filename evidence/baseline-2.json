@@ -1,0 +1,244 @@
+{
+  "puzzle_id": "baseline-2",
+  "news_date": "2026-12-28",
+  "grid": [
+    "####V####",
+    "INSTAGRAM",
+    "####R####",
+    "P###M##P#",
+    "UPROAR#O#",
+    "N#A####R#",
+    "E#J#SMITH",
+    "##Y####A#",
+    "##APPEAL#"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "VARMA",
+      "clue": "Tilak who scored 54 in a 91-run fourth-wicket stand with Iyer",
+      "topic": "sports",
+      "source": {
+        "title": "Class always tells in the end: Gavaskar backs Iyer after return to form",
+        "url": "https://www.thestatesman.com/sports/class-always-tells-in-the-end-gavaskar-backs-iyer-after-return-to-form-1503679732.html",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "INSTAGRAM",
+      "clue": "Platform hosting Gaurav and Arjun Chakraborty's joint denial of father Sabyasachi's illness",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Feluda’ star Sabyasachi Chakraborty is fine, family slams viral claims of serious illness",
+        "url": "https://www.thestatesman.com/entertainment/bengali_cinema/feluda-star-sabyasachi-chakraborty-is-fine-family-slams-viral-claims-of-serious-illness-1503679502.html",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "PUNE",
+      "clue": "Host city of India's 17-run win over Sri Lanka that sealed 3-0 T20 sweep",
+      "topic": "sports",
+      "source": {
+        "title": "India beat Sri Lanka in 3rd and final T20 International to complete 3-0 series sweep",
+        "url": "https://newsonair.gov.in/india-defeat-sri-lanka-in-3rd-and-final-t20-international-in-pune/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "PORTAL",
+      "clue": "Official UGC-NET site for viewing provisional keys, papers and recorded responses",
+      "topic": "current_affairs",
+      "source": {
+        "title": "NTA releases provisional answer keys for UGC-NET December 2026",
+        "url": "https://newsonair.gov.in/nta-releases-provisional-answer-keys-for-ugc-net-december-2026/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "UPROAR",
+      "clue": "Opposition commotion in Lok Sabha over a tribal issue",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Opposition uproar over issue of tribal in Lok Sabha",
+        "url": "https://newsonair.gov.in/opposition-uproar-over-issue-of-tribal-in-lok-sabha/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "RAJYA",
+      "clue": "Upper House whose BJP members were whipped to attend tomorrow",
+      "topic": "current_affairs",
+      "source": {
+        "title": "BJP issues whip to its Lok Sabha members to remain present in the House throughout the day",
+        "url": "https://newsonair.gov.in/bjp-issues-whip-to-its-lok-sabha-members-to-remain-present-in-the-house-throughout-the-day/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "SMITH",
+      "clue": "Steve, former Australia captain reportedly facing New Zealand in Sydney farewell Test",
+      "topic": "sports",
+      "source": {
+        "title": "Is Steve Smith set to retire from Test cricket? Sydney Test against New Zealand could be his last: Report",
+        "url": "https://www.thestatesman.com/sports/is-steve-smith-set-to-retire-from-test-cricket-sydney-test-against-new-zealand-could-be-his-last-report-1503679662.html",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "APPEAL",
+      "clue": "Sukesh says the conviction cited in the Netflix film is under this legal step",
+      "topic": "entertainment",
+      "source": {
+        "title": "Sukesh Chandrashekhar threatens to sue Netflix over documentary, calls his portrayal misleading",
+        "url": "https://www.thestatesman.com/entertainment/sukesh-chandrashekhar-threatens-to-sue-netflix-over-documentary-calls-his-portrayal-misleading-1503679358.html",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "VARMA"
+        },
+        {
+          "word": "7A",
+          "guess": "SMITH"
+        },
+        {
+          "word": "3D",
+          "guess": "PUNE"
+        },
+        {
+          "word": "5A",
+          "guess": "UPROAR"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "VARMA"
+        },
+        {
+          "word": "2A",
+          "guess": "INSTAGRAM"
+        },
+        {
+          "word": "5A",
+          "guess": "UPROAR"
+        },
+        {
+          "word": "7A",
+          "guess": "SMITH"
+        },
+        {
+          "word": "8A",
+          "guess": "APPEAL"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "SMITH"
+        },
+        {
+          "word": "5A",
+          "guess": "UPROAR"
+        },
+        {
+          "word": "6D",
+          "guess": "RAJYA"
+        },
+        {
+          "word": "1D",
+          "guess": "VARMA"
+        },
+        {
+          "word": "4D",
+          "guess": "PORTAL"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

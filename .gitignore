@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env*
+*apikeys*
+.DS_Store
+runs/
+news/
+run.toml
