@@ -27,8 +27,8 @@ class Clue(NamedTuple):
     topic: str
     headline: bool
     fame: int
-    cold: bool  # A test solver answered it with no news at all.
-    skimmed: bool  # A test solver answered it knowing only the headlines.
+    cold: float  # Share of blind trials solved with no news at all.
+    skimmed: float  # Share solved knowing only the headlines.
     level: str
 
 

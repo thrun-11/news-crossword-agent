@@ -37,6 +37,7 @@ Return JSON with items, one object per entry, with string fields id, verdict, fu
 """
 
 
+TAKES = 2
 TRIAL = """You are a test solver for a crossword. Each answer is one English or Indian word or name with exactly the given number of letters. Write your single best answer in capitals, or leave it empty if you have no idea.
 """
 
@@ -198,7 +199,8 @@ def trial(pool, articles, client):
     """A test solver tries every wording blind: cold, then knowing the headlines.
 
     This is how the creator sees a clue's difficulty before any reader does. The
-    test solver is not the player, and it never sees the answers.
+    test solver is not the player, and it never sees the answers. It tries twice,
+    because clues picked for one lucky success turn out harder than they looked.
     """
     entries = [
         {"id": f"{i}-{v}", "clue": clue, "letters": len(c.answer)}
@@ -210,9 +212,9 @@ def trial(pool, articles, client):
     )
 
     def solve(job):
-        kind, start = job
+        kind, take, start = job
         rows = client.ask(
-            f"trial-{kind}-{start // 40 + 1}",
+            f"trial-{kind}-{take}-{start // 40 + 1}",
             TRIAL
             + (headlines + "\n" if kind == "headlines" else "")
             + "Return JSON with items, one object per clue, with string fields id and"
@@ -224,21 +226,31 @@ def trial(pool, articles, client):
             limit=4000,
         )
         return {
-            (kind, r["id"]): re.sub("[^A-Z]", "", r["answer"].upper()) for r in rows
+            (kind, take, r["id"]): re.sub("[^A-Z]", "", r["answer"].upper())
+            for r in rows
         }
 
-    jobs = [(k, s) for k in ("cold", "headlines") for s in range(0, len(entries), 40)]
+    jobs = [
+        (kind, take, start)
+        for kind in ("cold", "headlines")
+        for take in range(TAKES)
+        for start in range(0, len(entries), 40)
+    ]
     said = {}
-    with ThreadPoolExecutor(4) as solvers:
+    with ThreadPoolExecutor(6) as solvers:
         for part in solvers.map(solve, jobs):
             said.update(part)
+
+    def share(kind, key, answer):
+        return sum(said.get((kind, n, key)) == answer for n in range(TAKES)) / TAKES
+
     return [
         c.model_copy(
             update={
                 "trials": {
                     v: (
-                        said.get(("cold", f"{i}-{v}")) == c.answer,
-                        said.get(("headlines", f"{i}-{v}")) == c.answer,
+                        share("cold", f"{i}-{v}", c.answer),
+                        share("headlines", f"{i}-{v}", c.answer),
                     )
                     for v in c.clues
                 }
@@ -264,7 +276,7 @@ def tune(solution, model, rnd):
     """Pick a wording for each word so all three readers should land on target."""
     options = [
         {
-            v: Clue(c.topic, c.headline, c.fame, *c.trials.get(v, (False, False)), v)
+            v: Clue(c.topic, c.headline, c.fame, *c.trials.get(v, (0, 0)), v)
             for v in LEVELS
             if v in c.clues
         }

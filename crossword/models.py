@@ -84,9 +84,7 @@ class Candidate(Record):
     source: Source
     evidence: str
     fun: int = Field(default=3, ge=1, le=5)
-    trials: dict[
-        str, tuple[bool, bool]
-    ] = {}  # Per wording: solved cold, with headlines.
+    trials: dict[str, tuple[float, float]] = {}  # Share solved cold, with headlines.
     spare: bool = False  # Dull but safe. Used only when a day has too little news.
 
 

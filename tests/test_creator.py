@@ -1,5 +1,6 @@
 import json
 import unittest
+from threading import Lock
 from datetime import date
 
 from check_puzzle import check
@@ -199,7 +200,21 @@ class TrialTests(unittest.TestCase):
         for prompt in client.prompts:
             for answer in ANSWERS[:3]:
                 self.assertNotIn(answer, prompt)
-        self.assertEqual(sum("HEADLINE" in p for p in client.prompts), 1)
+        self.assertEqual(sum("HEADLINE" in p for p in client.prompts), 2)
+        self.assertEqual(len(client.prompts), 4)
+
+    def test_one_lucky_guess_counts_for_half(self):
+        tries = iter(["ROCKETS", "", "", ""])
+        lock = Lock()
+
+        def solve(prompt):
+            with lock:
+                answer = next(tries)
+            entries = json.loads(prompt[prompt.rindex("[{") :])
+            return [{"id": e["id"], "answer": answer} for e in entries]
+
+        [got] = trial(POOL[:1], [article(0)], Client(solve))
+        self.assertEqual(sum(sum(t) for t in got.trials.values()), 3 * 0.5)
 
 
 def believer(rate):
