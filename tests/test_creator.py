@@ -29,7 +29,8 @@ def candidate(i, answer, fame=3, headline=False, fun=3):
     return Candidate(
         answer=answer,
         clues={
-            v: f"A {v} hint for the invented story" for v in ("easy", "medium", "hard")
+            v: f"A {v} hint for invented story number {i}"
+            for v in ("easy", "medium", "hard")
         },
         fame=fame,
         headline=headline,

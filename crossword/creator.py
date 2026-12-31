@@ -296,8 +296,14 @@ def compose(pool, model, seed, want=160, used=()):
 def finish(pool, model, seed, want, used, client):
     """Compose, proofread, and swap out any clue that fails, a few times at most."""
     approved = set()
+    made = None
     for attempt in range(4):
-        made = compose(pool, model, seed + attempt * 100, want, used)
+        try:
+            made = compose(pool, model, seed + attempt * 100, want, used)
+        except ValueError:
+            if made:
+                return made  # Too little news left to replace the faulty clue.
+            raise
         chosen = [
             (w, c.level, text)
             for w, c, text in zip(made.words, made.clues, made.evidence)
@@ -335,7 +341,7 @@ def finish(pool, model, seed, want, used, client):
         if not failed:
             return made
         approved |= {w.clue for i, (w, *_) in enumerate(chosen) if str(i) not in faults}
-        remaining = []
+        kept = []
         for c in pool:
             clues = {
                 v: t
@@ -343,10 +349,6 @@ def finish(pool, model, seed, want, used, client):
                 if (c.answer, c.source.url, v) not in failed
             }
             if clues:
-                remaining.append(c.model_copy(update={"clues": clues}))
-        try:
-            compose(remaining, model, seed, 1, used)
-        except ValueError:
-            return made  # Too little left to replace it with.
-        pool = remaining
+                kept.append(c.model_copy(update={"clues": clues}))
+        pool = kept
     return made
