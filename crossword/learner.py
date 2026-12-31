@@ -7,48 +7,39 @@ looks like a coin flip. Each attempt a reader makes moves the weights a little.
 import math
 from typing import NamedTuple
 
-from .models import LIMITS, TOPICS
+from .models import TOPICS
 
 FEATURES = (
     "any clue",
-    *(f"played by the {who.replace('_', ' ')}" for who in LIMITS),
     "story from the reader's own subject",
     "answer appears in a headline",
-    "wording meant to be easy",
-    "wording meant to be hard",
     "well-known answer",
-    "more crossing letters",
-    "longer answer",
-    "reviewer expects it to be solved",
+    "test solver got it without the news",
+    "test solver got it from the headlines",
 )
-PRIOR = 0.7  # Expected size of a weight. Small enough to need real evidence.
+PRIOR = 1.0  # Expected size of a weight. Small enough to need real evidence.
 FADE = 0.7  # Each round, older games count 30% less, because the writing changes.
 
 
 class Clue(NamedTuple):
-    """Everything the creator knows about a clue before anyone plays it."""
+    """Everything the creator knows about a clue before a reader sees it."""
 
     topic: str
     headline: bool
-    level: str
     fame: int
-    crossings: int
-    size: int
-    odds: int
+    cold: bool  # A test solver answered it with no news at all.
+    skimmed: bool  # A test solver answered it knowing only the headlines.
+    level: str
 
 
 def describe(who, c):
     return (
         1.0,
-        *(float(who == name) for name in LIMITS),
         float(c.topic in TOPICS and who == c.topic + "_fan"),
         float(c.headline),
-        float(c.level == "easy"),
-        float(c.level == "hard"),
         (c.fame - 3) / 2,
-        c.crossings / c.size * 2 - 0.7,
-        (c.size - 6) / 3,
-        (c.odds - 5) / 2.5,
+        float(c.cold),
+        float(c.skimmed),
     )
 
 
@@ -120,7 +111,7 @@ class ReaderModel:
                 "doubt": round(math.sqrt(self.spread[i][i]), 2),
             }
             for i, (name, w) in enumerate(zip(FEATURES, self.weights))
-            if i > len(LIMITS) and abs(w) >= least
+            if i and abs(w) >= least
         ]
         return sorted(found, key=lambda b: -abs(b["effect"]))
 

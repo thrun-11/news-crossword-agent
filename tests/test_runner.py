@@ -65,7 +65,7 @@ class World:
 
     def review(self, prompt):
         return [
-            dict(id=e["id"], verdict="ok", fun="3", easy="5", medium="5", hard="5")
+            dict(id=e["id"], verdict="ok", fun="3", drop="")
             for e in json.loads(prompt[prompt.rindex("[{") :])
         ]
 
@@ -76,14 +76,22 @@ class World:
     def recall(self, prompt):
         return [dict(kind="full", memory="A vague memory")]
 
-    def turn(self, prompt):
+    @staticmethod
+    def solve(clue):
+        if not clue.startswith("Plain"):
+            return ""
+        return "".join(chr(int(n) + 64) for n in re.findall("..", clue.split()[-1]))
+
+    def trial(self, prompt):
+        entries = json.loads(prompt[prompt.rindex("[{") :])
+        return [dict(id=e["id"], answer=self.solve(e["clue"])) for e in entries]
+
+    def scan(self, prompt):
         clues = json.loads(prompt[prompt.index('{"memory"') :])["clues"]
-        for c in clues:
-            if c["clue"].startswith("Plain"):
-                code = c["clue"].split()[-1]
-                word = "".join(chr(int(n) + 64) for n in re.findall("..", code))
-                return [dict(word=c["word"], guess=word)]
-        return [dict(word=clues[0]["word"], guess="")]
+        return [
+            dict(word=c["word"], guess=self.solve(c["clue"]), sure="certain")
+            for c in clues
+        ]
 
     def reflect(self, prompt):
         n = json.loads(prompt[prompt.index('{"notes') :])["notes so far"]
@@ -148,7 +156,7 @@ class RunTests(unittest.TestCase):
         first, last = self.log()[0], self.log()[-1]
         sports, film, affairs = first["expected"].values()
         self.assertTrue(3 < sports < film < affairs < 4)  # Coin flips, minus quitting.
-        self.assertEqual(last["learned"][0]["what"], "wording meant to be easy")
+        self.assertIn("test solver", last["learned"][0]["what"])
         plain = "easy"
         self.assertGreater(last["wordings_used"][plain], 3)
         self.assertLess(last["surprise"], 1)
@@ -180,6 +188,9 @@ class RunTests(unittest.TestCase):
         )
         self.assertTrue(all(a["games"] == 6 for a in arms.values()))
         self.assertGreater(arms["trained"]["hits"], arms["untrained"]["hits"])
+        low, high = arms["trained"]["interval"]
+        self.assertTrue(low <= arms["trained"]["improvement"] <= high)
+        self.assertGreater(arms["trained"]["improvement"], 0)
 
     def test_the_page_shows_the_run_and_cannot_be_broken_by_news_text(self):
         page = build(self.out)
@@ -201,7 +212,7 @@ class RunTests(unittest.TestCase):
     def test_the_player_never_sees_what_the_creator_knows(self):
         answers = {w for d in PLAN.training for w in words_for(d)}
         for label, model, prompt in self.world.calls:
-            if label.startswith("turn"):
+            if label.startswith("scan"):
                 self.assertFalse(answers & set(re.findall("[A-Z]{3,}", prompt)))
                 for secret in ("https://", "lesson number", "fame", "easy"):
                     self.assertNotIn(secret, prompt)
@@ -211,10 +222,11 @@ class RunTests(unittest.TestCase):
         for label, model, _ in self.world.calls:
             used.setdefault(label.split("-")[0], set()).add(model)
         self.assertEqual(
-            used["draft"] | used["proof"] | used["reflect"], {CREATOR_MODEL}
+            used["draft"] | used["proof"] | used["trial"] | used["reflect"],
+            {CREATOR_MODEL},
         )
         self.assertEqual(used["review"], {CRITIC_MODEL})
-        self.assertEqual(used["recall"] | used["turn"], {PLAYER_MODEL})
+        self.assertEqual(used["recall"] | used["scan"], {PLAYER_MODEL})
 
 
 class PlanTests(unittest.TestCase):

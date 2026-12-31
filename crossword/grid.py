@@ -32,7 +32,6 @@ class Solution:
     grid: tuple[str, ...]
     words: tuple[Word, ...]
     candidates: tuple[Candidate, ...]
-    crossings: tuple[int, ...]
 
 
 def crosses(board, p):
@@ -70,18 +69,17 @@ def number(placed):
     for p in placed:
         board = place(board, p)
     starts = {(p.row, p.col, p.d): p.candidate for p in placed}
-    words, chosen, shared = [], [], []
+    words, chosen = [], []
     n = 0
     for r, c in sorted(board):
         first = True
         for d, (dr, dc) in enumerate(STEPS):
             if (r - dr, c - dc) in board or (r + dr, c + dc) not in board:
                 continue
-            letters, crossed = "", 0
+            letters = ""
             y, x = r, c
             while (y, x) in board:
                 letters += board[y, x][0]
-                crossed += board[y, x][1] == 3
                 y, x = y + dr, x + dc
             cand = starts.get((r, c, d))
             if not cand or cand.answer != letters:
@@ -101,13 +99,12 @@ def number(placed):
                 )
             )
             chosen.append(cand)
-            shared.append(crossed)
     if len(words) != WORDS:
         raise ValueError("Need eight complete words")
     grid = tuple(
         "".join(board.get((r, c), "#")[0] for c in range(SIZE)) for r in range(SIZE)
     )
-    return Solution(grid, tuple(words), tuple(chosen), tuple(shared))
+    return Solution(grid, tuple(words), tuple(chosen))
 
 
 def layouts(pool, seed, want=200, topics=3):

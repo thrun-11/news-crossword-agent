@@ -2,35 +2,32 @@ import random
 import unittest
 
 from crossword.learner import (
-    LIMITS,
     Clue,
     ReaderModel,
     on_target,
     score_chances,
 )
+from crossword.models import LIMITS
 
 
-def clue(
-    topic="sports", headline=False, level="medium", fame=3, crossings=2, size=6, odds=5
-):
-    return Clue(topic, headline, level, fame, crossings, size, odds)
+def clue(topic="sports", headline=False, fame=3, cold=False, skimmed=False):
+    return Clue(topic, headline, fame, cold, skimmed, "medium")
 
 
 def simulate(truth, count, seed=1):
-    """Observations from an invented reader whose habits we know."""
+    """Attempts by invented readers whose habits we know."""
     rnd = random.Random(seed)
     rows = []
     for _ in range(count):
         c = clue(
             rnd.choice(["sports", "entertainment", "current_affairs"]),
             rnd.random() < 0.5,
-            rnd.choice(["easy", "medium", "hard"]),
             rnd.randint(1, 5),
-            rnd.randint(1, 4),
-            rnd.randint(3, 9),
+            rnd.random() < 0.5,
+            rnd.random() < 0.7,
         )
         who = rnd.choice(list(LIMITS))
-        rows.append((who, c, rnd.random() < truth(who, c)))
+        rows.append((who, c, rnd.random() < truth(who, c), 0))
     return rows
 
 
@@ -61,7 +58,7 @@ class ReaderModelTests(unittest.TestCase):
     def test_knows_nothing_before_the_first_round(self):
         m = ReaderModel([])
         for who in LIMITS:
-            for c in (clue(level="easy", fame=5), clue(level="hard", fame=1)):
+            for c in (clue(fame=5, cold=True, skimmed=True), clue(fame=1)):
                 self.assertAlmostEqual(m.chance(who, c), 0.5)
 
     def test_discovers_what_makes_a_clue_solvable(self):
@@ -77,17 +74,19 @@ class ReaderModelTests(unittest.TestCase):
         other = m.chance("entertainment_fan", clue("sports"))
         self.assertGreater(own, other + 0.3)
 
-    def test_learns_how_far_to_trust_the_reviewer(self):
-        """The reviewer says 1 in 10 would solve these. In play, half do."""
+    def test_learns_how_far_to_trust_the_test_solver(self):
+        """Readers get most clues it solves, and a quarter of those it fails."""
         rows = [
-            (who, clue(odds=odds), i % 10 < solved)
+            (who, clue(cold=cold, skimmed=cold), i % 20 < solved, 0)
             for i in range(20)
             for who in LIMITS
-            for odds, solved in ((1, 5), (9, 10))
+            for cold, solved in ((True, 18), (False, 5))
         ]
         m = ReaderModel(rows)
-        self.assertAlmostEqual(m.chance("sports_fan", clue(odds=1)), 0.5, delta=0.1)
-        self.assertGreater(m.chance("sports_fan", clue(odds=9)), 0.85)
+        banker = m.chance("sports_fan", clue(cold=True, skimmed=True))
+        stumper = m.chance("sports_fan", clue())
+        self.assertAlmostEqual(banker, 0.9, delta=0.07)
+        self.assertAlmostEqual(stumper, 0.25, delta=0.07)
 
     def test_recent_rounds_count_for_more(self):
         """The writing improves, so an early disaster should stop weighing on it."""
@@ -98,8 +97,8 @@ class ReaderModelTests(unittest.TestCase):
         self.assertGreater(chance, ReaderModel(flat).chance("sports_fan", clue()) + 0.1)
 
     def test_stays_cautious_with_little_evidence(self):
-        few = ReaderModel([("sports_fan", clue(), True)] * 2)
-        many = ReaderModel([("sports_fan", clue(), True)] * 40)
+        few = ReaderModel([("sports_fan", clue(), True, 0)] * 2)
+        many = ReaderModel([("sports_fan", clue(), True, 0)] * 40)
         self.assertLess(
             few.chance("sports_fan", clue()), many.chance("sports_fan", clue())
         )

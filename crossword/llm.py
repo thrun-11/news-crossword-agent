@@ -5,6 +5,7 @@ import os
 import re
 import time
 from pathlib import Path
+from threading import Lock
 
 import requests
 
@@ -14,6 +15,7 @@ VERCEL = "https://ai-gateway.vercel.sh/v1/chat/completions"
 NVIDIA = "https://integrate.api.nvidia.com/v1/chat/completions"
 TRIES = 5
 TEMPORARY = (408, 429, 500, 502, 503, 504)
+SPACING = {NVIDIA: 1.5}  # Seconds between calls. The free service stalls if rushed.
 
 
 def api_key(name, file=None):
@@ -61,6 +63,20 @@ def items_from(text, fields):
 
 
 class Gateway:
+    next_call = {}
+    queue = Lock()
+
+    @classmethod
+    def wait_for(cls, url):
+        """How long this call should wait for its turn."""
+        if url not in SPACING:
+            return 0
+        with cls.queue:
+            now = time.monotonic()
+            start = max(now, cls.next_call.get(url, 0.0))
+            cls.next_call[url] = start + SPACING[url]
+            return start - now
+
     def __init__(self, cache, key_file=None, offline=False):
         self.cache = cache
         self.key_file = key_file
@@ -108,12 +124,15 @@ class Gateway:
         key = api_key("NVIDIA_API_KEY" if nvidia else "VERCEL_API_KEY", self.key_file)
         if not re.fullmatch(r"[A-Za-z0-9._-]+", key):
             raise ValueError("The API key format is invalid")
+        url = NVIDIA if nvidia else VERCEL
         for attempt in range(TRIES):
+            if pause := self.wait_for(url):
+                time.sleep(pause)
             started = time.monotonic()
             delay = 2 ** (attempt + 1)
             try:
                 with requests.post(
-                    NVIDIA if nvidia else VERCEL,
+                    url,
                     json=body,
                     headers={"Authorization": "Bearer " + key},
                     timeout=(10, 60),

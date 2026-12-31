@@ -84,7 +84,9 @@ class Candidate(Record):
     source: Source
     evidence: str
     fun: int = Field(default=3, ge=1, le=5)
-    odds: dict[str, int] = {}  # Per wording, how many of 10 people might solve it.
+    trials: dict[
+        str, tuple[bool, bool]
+    ] = {}  # Per wording: solved cold, with headlines.
     spare: bool = False  # Dull but safe. Used only when a day has too little news.
 
 

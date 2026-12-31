@@ -1,9 +1,8 @@
-import json
 import unittest
 from datetime import date
 
 from crossword.models import Article, Word
-from crossword.player import SKIM_WORDS, STORY_WORDS, recall, turn, view
+from crossword.player import SKIM_WORDS, STORY_WORDS, recall, scan, view
 from crossword.referee import play, replay
 
 DAY = date(2026, 12, 10)
@@ -46,10 +45,13 @@ WORDS = (
 
 
 class Reader:
-    """Replies from a script and keeps every prompt it was sent."""
+    """Replies from a script and keeps every prompt it was sent.
 
-    def __init__(self, turns=(), memory=()):
-        self.turns = list(turns)
+    Each scan is a list of (clue, guess, how sure).
+    """
+
+    def __init__(self, *scans, memory=()):
+        self.scans = list(scans)
         self.memory = list(memory)
         self.prompts = []
 
@@ -57,8 +59,7 @@ class Reader:
         self.prompts.append((label, prompt))
         if label.startswith("recall"):
             return self.memory
-        w, g = self.turns.pop(0)
-        return [{"word": w, "guess": g}]
+        return [dict(zip(("word", "guess", "sure"), row)) for row in self.scans.pop(0)]
 
 
 class RecallTests(unittest.TestCase):
@@ -82,68 +83,70 @@ class RecallTests(unittest.TestCase):
         self.assertEqual(len(skim.split()), SKIM_WORDS)
 
 
-class TurnTests(unittest.TestCase):
+class ScanTests(unittest.TestCase):
     def test_solver_sees_memory_and_letters_but_no_news_or_answers(self):
-        r = Reader([("1D", "ACTOR")])
-        got = turn(
-            ["a film star won"], view(WORDS, {"1A"}, {(1, 1): "A"}), "sports_fan", r
-        )
-        self.assertEqual((got.word, got.guess), ("1D", "ACTOR"))
+        r = Reader([("1D", "ACTOR", "certain")])
+        clues = view(WORDS, {"1A"}, {(1, 1): "A"})
+        self.assertEqual(scan(["a film star won"], clues, "sports_fan", r)[0][0], "1D")
         prompt = r.prompts[0][1]
         self.assertIn("a film star won", prompt)
         self.assertIn("A____", prompt)
         for hidden in ("SECRETSPORT", "ACTOR", "ALBUM", "Record collection"):
             self.assertNotIn(hidden, prompt)
 
-    def test_a_guess_that_does_not_fit_gets_one_more_thought(self):
-        r = Reader([("1D", "HERO"), ("1D", "actor")])
-        got = turn([], view(WORDS, set(), {}), "sports_fan", r)
-        self.assertEqual(got.guess, "ACTOR")
-        self.assertIn("HERO", r.prompts[1][1])
+    def ideas(self, *rows, letters=None):
+        return scan([], view(WORDS, set(), letters or {}), "sports_fan", Reader(rows))
 
-    def test_a_second_misfit_is_left_blank(self):
-        r = Reader([("1D", "HERO"), ("1D", "STAR")])
-        self.assertEqual(turn([], view(WORDS, set(), {}), "sports_fan", r).guess, "")
+    def test_surest_ideas_come_first(self):
+        got = self.ideas(("1A", "album", "unsure"), ("1D", "Actor", "certain"))
+        self.assertEqual(got, [("1D", "ACTOR"), ("1A", "ALBUM")])
 
-    def test_a_guess_must_respect_crossing_letters(self):
-        r = Reader([("1D", "ROBOT"), ("1D", "")])
-        got = turn([], view(WORDS, {"1A"}, {(1, 1): "A"}), "sports_fan", r)
-        self.assertEqual(got.guess, "")
+    def test_ideas_that_do_not_fit_the_squares_are_dropped(self):
+        self.assertEqual(
+            self.ideas(("1D", "HERO", "certain"), ("1A", "", "unsure")), []
+        )
+        crossed = self.ideas(("1D", "ROBOT", "certain"), letters={(1, 1): "A"})
+        self.assertEqual(crossed, [])
 
-    def test_an_unknown_clue_falls_back_to_a_blank(self):
-        r = Reader([("9A", "ACTOR")] * 2)
-        got = turn([], view(WORDS, {"1A"}, {}), "sports_fan", r)
-        self.assertEqual((got.word, got.guess), ("1D", ""))
+    def test_unknown_clues_and_odd_confidence_are_survivable(self):
+        got = self.ideas(("9A", "ACTOR", "certain"), ("1D", "ACTOR", "}, {"))
+        self.assertEqual(got, [("1D", "ACTOR")])
 
 
 class PlayTests(unittest.TestCase):
+    def scans(self, r):
+        return [p for label, p in r.prompts if label.startswith("scan")]
+
     def test_letters_appear_after_a_correct_guess(self):
-        r = Reader([("1A", "ALBUM"), ("1D", "ACTOR")])
+        r = Reader([("1A", "ALBUM", "certain")], [("1D", "ACTOR", "likely")])
         game = play(WORDS, NEWS, "sports_fan", r)
         self.assertEqual((game.words_solved, game.gave_up), (2, False))
-        turns = [p for label, p in r.prompts if label.startswith("turn")]
-        self.assertNotIn("A____", turns[0])
-        self.assertIn("A____", turns[1])
+        self.assertNotIn("A____", self.scans(r)[0])
+        self.assertIn("A____", self.scans(r)[1])
 
-    def test_a_wrong_guess_reveals_nothing(self):
-        r = Reader([("1A", "MUSIC"), ("1D", "ACTOR")])
-        self.assertEqual(play(WORDS, NEWS, "sports_fan", r).words_solved, 1)
-        turns = [p for label, p in r.prompts if label.startswith("turn")]
-        self.assertIn("_____", turns[1])
-        self.assertNotIn("M____", turns[1])
+    def test_a_wrong_guess_reveals_nothing_so_the_next_idea_is_used(self):
+        r = Reader([("1A", "MUSIC", "certain"), ("1D", "ACTOR", "likely")])
+        game = play(WORDS, NEWS, "sports_fan", r)
+        self.assertEqual([a.guess for a in game.attempts], ["MUSIC", "ACTOR"])
+        self.assertEqual(len(self.scans(r)), 1)
+
+    def test_clues_with_no_idea_are_left_blank_at_the_end(self):
+        r = Reader([("1D", "ACTOR", "likely")], [("1A", "", "unsure")])
+        game = play(WORDS, NEWS, "sports_fan", r)
+        self.assertEqual([a.guess for a in game.attempts], ["ACTOR", ""])
 
     def test_history_replays_to_the_same_score(self):
-        r = Reader([("1A", "MUSIC"), ("1D", "ACTOR")])
+        r = Reader([("1A", "MUSIC", "certain"), ("1D", "ACTOR", "likely")])
         game = play(WORDS, NEWS, "sports_fan", r)
         self.assertEqual(replay(WORDS, "sports_fan", game.attempts)[0], game)
 
     def test_each_game_starts_with_a_fresh_reader(self):
-        r = Reader([("1A", "ALBUM"), ("1D", "")] * 2)
+        script = [("1A", "ALBUM", "certain")], [("1D", "", "unsure")]
+        r = Reader(*script, *script)
         play(WORDS, NEWS, "sports_fan", r)
         seen = len(r.prompts)
         play(WORDS, NEWS, "sports_fan", r)
-        first = [p for p in r.prompts[:seen]]
-        self.assertEqual(json.dumps(first), json.dumps(r.prompts[seen:]))
+        self.assertEqual(r.prompts[:seen], r.prompts[seen:])
 
 
 if __name__ == "__main__":

@@ -84,6 +84,15 @@ class GatewayTests(unittest.TestCase):
         self.assertEqual(body["chat_template_kwargs"], {"enable_thinking": False})
         self.assertNotIn("reasoning", body)
 
+    def test_nvidia_calls_are_spaced_out(self):
+        """The free service stalls beyond about 40 calls a minute."""
+        with patch.dict(Gateway.next_call, {NVIDIA: 0.0}):
+            with patch("crossword.llm.time.monotonic", return_value=100.0):
+                self.assertEqual(
+                    [Gateway.wait_for(NVIDIA) for _ in "abc"], [0, 1.5, 3.0]
+                )
+                self.assertEqual([Gateway.wait_for(VERCEL) for _ in "ab"], [0, 0])
+
     def test_temperature_is_sent_only_when_asked(self):
         _, [(_, _, body)], _ = self.ask([Response()], temperature=0)
         self.assertEqual(body["temperature"], 0)

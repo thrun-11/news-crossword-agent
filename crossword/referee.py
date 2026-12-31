@@ -2,8 +2,8 @@
 
 from check_puzzle import check
 
-from .models import LIMITS, Play
-from .player import recall, turn, view
+from .models import LIMITS, Attempt, Play
+from .player import recall, scan, view
 
 
 def replay(words, persona, attempts, *, complete=True):
@@ -28,19 +28,28 @@ def replay(words, persona, attempts, *, complete=True):
 
 
 def play(words, articles, persona, client):
-    """One game, one guess at a time. Only correct guesses fill in letters."""
+    """One game. The reader fills in the word they are surest of, then looks again.
+
+    Looking again only helps once a right answer adds letters, so after a wrong
+    one the reader moves on to their next idea.
+    """
     memory = recall(articles, persona, client)
     key = {w.id: w for w in words}
     letters = {}
     history = []
+    seen = {}
+    ideas = []
     gave_up = False
     while len(history) < len(words) and not gave_up:
         clues = view(words, {a.word for a in history}, letters)
-        attempt = turn(memory, clues, persona, client)
-        history.append(attempt)
-        word = key[attempt.word]
-        if attempt.guess == word.answer:
-            letters.update(zip(word.cells(), word.answer))
+        patterns = {c["word"]: c["pattern"] for c in clues}
+        if patterns != {w: seen.get(w) for w in patterns}:
+            ideas = scan(memory, clues, persona, client)
+            seen = patterns
+        word, guess = ideas.pop(0) if ideas else (clues[0]["word"], "")
+        history.append(Attempt(word=word, guess=guess))
+        if guess == key[word].answer:
+            letters.update(zip(key[word].cells(), guess))
         gave_up = replay(words, persona, history, complete=False)[0].gave_up
     return replay(words, persona, history)[0]
 

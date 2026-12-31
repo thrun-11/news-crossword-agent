@@ -4,10 +4,10 @@ from datetime import date
 
 from check_puzzle import check
 from crossword.coach import MAX_NOTES, reflect, study
-from crossword.creator import compose, draft, finish, ground, review
+from crossword.creator import compose, draft, finish, ground, review, trial
 from crossword.grid import layouts, number
-from crossword.learner import LIMITS, Clue, ReaderModel
-from crossword.models import TOPICS, Article, Attempt, Candidate, Play
+from crossword.learner import Clue, ReaderModel
+from crossword.models import LIMITS, TOPICS, Article, Attempt, Candidate, Play
 
 DAY = date(2026, 12, 10)
 ANSWERS = """ROCKETS LORING COMET MAVREN TOWER BRENOR EAGLE VESPAR BUDGET MEDAL SINGER
@@ -38,7 +38,7 @@ def candidate(i, answer, fame=3, headline=False, fun=3):
         source=article(i).source(),
         evidence="Invented evidence",
         fun=fun,
-        odds={"easy": 8, "medium": 5, "hard": 2},
+        trials={"easy": (True, True), "medium": (False, True), "hard": (False, False)},
     )
 
 
@@ -129,7 +129,7 @@ class DraftTests(unittest.TestCase):
         self.assertIn(
             "Every clue must be tied to the event in the story", client.prompts[0]
         )
-        reviewer = Client([{"id": "0", **ReviewTests.OK, "easy": "x"}])
+        reviewer = Client([{"id": "0", **ReviewTests.OK, "drop": "easy"}])
         self.assertNotIn("easy", review(POOL[:1], reviewer)[0].clues)
         self.assertIn("could have run on any other day", reviewer.prompts[0])
 
@@ -145,17 +145,16 @@ class DraftTests(unittest.TestCase):
 
 
 class ReviewTests(unittest.TestCase):
-    OK = {"verdict": "ok", "fun": "4", "easy": "9", "medium": "6", "hard": "2"}
+    OK = {"verdict": "ok", "fun": "4", "drop": ""}
 
     def review(self, **change):
         rows = [{"id": str(i), **self.OK} for i in range(3)]
         rows[1].update(change)
         return review(POOL[:3], Client(rows))
 
-    def test_records_fun_and_expected_solvers(self):
+    def test_records_fun(self):
         for c in self.review():
             self.assertEqual((c.fun, c.spare), (4, False))
-            self.assertEqual(c.odds, {"easy": 9, "medium": 6, "hard": 2})
 
     def test_unsafe_entries_go_and_dull_ones_are_kept_in_reserve(self):
         kept = [c.answer for c in self.review(verdict="unsafe")]
@@ -165,22 +164,52 @@ class ReviewTests(unittest.TestCase):
         )
 
     def test_drops_single_wordings(self):
-        self.assertEqual(set(self.review(easy="x", hard="x")[1].clues), {"medium"})
-        self.assertEqual(len(self.review(easy="x", medium="x", hard="x")), 2)
+        self.assertEqual(set(self.review(drop="easy, hard")[1].clues), {"medium"})
+        self.assertEqual(len(self.review(drop="easy, medium, hard")), 2)
 
     def test_a_mostly_missing_review_is_refused(self):
         with self.assertRaises(ValueError):
             review(POOL[:10], Client([{"id": "0", **self.OK}]))
 
 
+class TrialTests(unittest.TestCase):
+    def test_a_test_solver_tries_every_wording_with_and_without_headlines(self):
+        """It knows easy wordings cold, and medium ones only from the headlines."""
+
+        def solve(prompt):
+            news = "HEADLINE" in prompt
+            entries = json.loads(prompt[prompt.rindex("[{") :])
+            return [
+                {
+                    "id": e["id"],
+                    "answer": ANSWERS[int(e["clue"].split()[-1])]
+                    if "easy" in e["clue"] or (news and "medium" in e["clue"])
+                    else "",
+                }
+                for e in entries
+            ]
+
+        client = Client(solve)
+        got = trial(POOL[:3], [article(0, "HEADLINE of the day")], client)
+        for c in got:
+            self.assertEqual(
+                c.trials,
+                {"easy": (True, True), "medium": (False, True), "hard": (False, False)},
+            )
+        for prompt in client.prompts:
+            for answer in ANSWERS[:3]:
+                self.assertNotIn(answer, prompt)
+        self.assertEqual(sum("HEADLINE" in p for p in client.prompts), 1)
+
+
 def believer(rate):
     """A model trained on readers who solve clues at the given rate by fame."""
     rows = [
-        (who, Clue(t, h, v, f, 2, 6, 5), (f * 7 + i) % 10 < rate(f) * 10)
+        (who, Clue(t, h, f, x, x, "easy"), (f * 7 + i) % 10 < rate(f) * 10, 0)
         for i in range(10)
         for who in LIMITS
         for f in range(1, 6)
-        for t, h, v in (("sports", True, "easy"), ("entertainment", False, "medium"))
+        for t, h, x in (("sports", True, True), ("entertainment", False, False))
     ]
     return ReaderModel(rows)
 
@@ -212,8 +241,12 @@ class ComposeTests(unittest.TestCase):
         puzzle = compose(POOL, ReaderModel([]), seed=2, want=10)
         for w, c in zip(puzzle.words, puzzle.clues):
             self.assertIn(f"A {c.level} hint", w.clue)
-            self.assertEqual(c.size, len(w.answer))
-            self.assertGreaterEqual(c.crossings, 1)
+            self.assertEqual(
+                (c.cold, c.skimmed),
+                {"easy": (True, True), "medium": (False, True), "hard": (False, False)}[
+                    c.level
+                ],
+            )
 
 
 class ProofreadTests(unittest.TestCase):

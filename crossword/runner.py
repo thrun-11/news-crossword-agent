@@ -5,11 +5,12 @@ import tomllib
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
+from random import Random
 
 from pydantic import model_validator
 
 from .coach import reflect
-from .creator import draft, finish, review
+from .creator import draft, finish, review, trial
 from .learner import Clue, ReaderModel
 from .llm import Gateway
 from .models import LIMITS, MODELS, Puzzle, Record
@@ -92,6 +93,14 @@ def summarise(scores):
     }
 
 
+def interval(gains, rounds=5000):
+    """A 95% range for the average gain, found by resampling whole days."""
+    rnd = Random(SEED)
+    n = len(gains)
+    means = sorted(sum(rnd.choices(gains, k=n)) / n for _ in range(rounds))
+    return [round(means[int(rounds * q)], 2) for q in (0.025, 0.975)]
+
+
 def run_day(day, name, state, out, folder, **options):
     """Write one puzzle, play it as all three readers and save the result."""
     result = folder / "result.json"
@@ -111,6 +120,7 @@ def run_day(day, name, state, out, folder, **options):
     articles = collect(day, out / "news" / str(day), news_dir)
     client = Gateway(out / "replies" / str(day), **options)
     pool = review(draft(articles, state.notes, client), client)
+    pool = trial(pool, articles, client)
     made = finish(
         pool, state.model(), SEED + day.toordinal(), SEARCH, state.used, client
     )
@@ -171,7 +181,7 @@ def entry(before, after, result):
     """One line of the improvement log."""
     scores = scores_of(result)
     expected = result["expected"]
-    levels = [c[2] for c in result["clues"]]
+    levels = [c[-1] for c in result["clues"]]
     return {
         "round": after.round,
         "news_date": result["puzzle"]["news_date"],
@@ -280,6 +290,13 @@ def compare(plan, out, **options):
     with ThreadPoolExecutor(3) as pool:
         results = dict(zip(jobs, pool.map(one, jobs)))
     report = {"days": [str(d) for d in plan.test], "arms": {}}
+
+    def misses_by_day(arm):
+        return [
+            sum(map(gap, scores_of(results[arm, d]).values())) / 3 for d in plan.test
+        ]
+
+    baseline = misses_by_day(ARMS[0])
     for arm in ARMS:
         rows = [results[arm, day] for day in plan.test]
         scores = [s for r in rows for s in scores_of(r).values()]
@@ -290,8 +307,16 @@ def compare(plan, out, **options):
             "mean_surprise": round(sum(misses) / len(misses), 2),
         }
         a = report["arms"][arm]
+        if arm != ARMS[0]:
+            gains = [b - m for b, m in zip(baseline, misses_by_day(arm))]
+            a["improvement"] = round(sum(gains) / len(gains), 2)
+            a["interval"] = interval(gains)
+        change = (
+            f", closer by {a['improvement']} {a['interval']}" if arm != ARMS[0] else ""
+        )
         print(
-            f"{arm:<18} on target {a['hits']}/{a['games']}, mean gap {a['mean_gap']}",
+            f"{arm:<18} on target {a['hits']}/{a['games']}, "
+            f"average miss {a['mean_gap']}{change}",
             flush=True,
         )
     write(out / "compare/summary.json", report)
