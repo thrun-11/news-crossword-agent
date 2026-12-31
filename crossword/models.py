@@ -10,8 +10,9 @@ TOPICS = ("sports", "entertainment", "current_affairs")
 Topic = Literal["sports", "entertainment", "current_affairs", "other"]
 LIMITS = dict(zip((t + "_fan" for t in TOPICS), (3, 4, 6)))
 CREATOR_MODEL = "deepseek/deepseek-v4.1-flash-1214"
-PLAYER_MODEL = "zai/glm-4.7"
-MODELS = {"creator": CREATOR_MODEL, "player": PLAYER_MODEL}
+CRITIC_MODEL = "zai/glm-4.7"
+PLAYER_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+MODELS = {"creator": CREATOR_MODEL, "critic": CRITIC_MODEL, "player": PLAYER_MODEL}
 
 
 class Record(BaseModel):
@@ -69,13 +70,22 @@ class Article(Record):
         )
 
 
+LEVELS = ("easy", "medium", "hard")
+
+
 class Candidate(Record):
+    """One possible answer with up to three wordings of its clue."""
+
     answer: str = Field(pattern=r"^[A-Z]{3,9}$")
-    clue: str = Field(min_length=8, max_length=150)
-    source: Source
+    clues: dict[Literal["easy", "medium", "hard"], str] = Field(min_length=1)
+    fame: int = Field(ge=1, le=5)
+    headline: bool
     topic: Topic
+    source: Source
     evidence: str
-    bucket: int = Field(ge=0, le=3)
+    fun: int = Field(default=3, ge=1, le=5)
+    odds: dict[str, int] = {}  # Per wording, how many of 10 people might solve it.
+    spare: bool = False  # Dull but safe. Used only when a day has too little news.
 
 
 class Word(Record):
@@ -87,6 +97,13 @@ class Word(Record):
     clue: str
     topic: Topic
     source: Source
+
+    def cells(self):
+        down = self.direction == "down"
+        return [
+            (self.row + i * down, self.col + i * (not down))
+            for i in range(len(self.answer))
+        ]
 
 
 class Attempt(Record):

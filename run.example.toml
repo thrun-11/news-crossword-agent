@@ -1,5 +1,6 @@
-# The exact plan behind the submitted results. All dates are in India time.
+# All dates are in India time and must be different.
 # The final dates must include the day before the submission date.
 training = [2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24]
+test = [2026-12-15, 2026-12-16, 2026-12-17]
 final = [2026-12-27, 2026-12-28, 2026-12-30]
 submission = 2026-12-31

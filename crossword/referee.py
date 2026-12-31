@@ -3,7 +3,7 @@
 from check_puzzle import check
 
 from .models import LIMITS, Play
-from .player import board_view, forecast, pick, reading
+from .player import recall, turn, view
 
 
 def replay(words, persona, attempts, *, complete=True):
@@ -28,20 +28,20 @@ def replay(words, persona, attempts, *, complete=True):
 
 
 def play(words, articles, persona, client):
-    board = board_view(words)
-    guesses = forecast(board, reading(articles, persona), persona, client)
-    key = {w.id: w.answer for w in words}
-    cells = {c.id: c.cells for c in board}
+    """One game, one guess at a time. Only correct guesses fill in letters."""
+    memory = recall(articles, persona, client)
+    key = {w.id: w for w in words}
     letters = {}
     history = []
-    for _ in board:
-        attempt = pick(board, guesses, {a.word for a in history}, letters)
+    gave_up = False
+    while len(history) < len(words) and not gave_up:
+        clues = view(words, {a.word for a in history}, letters)
+        attempt = turn(memory, clues, persona, client)
         history.append(attempt)
-        if attempt.guess == key[attempt.word]:
-            letters.update(zip(cells[attempt.word], attempt.guess))
-        state, _ = replay(words, persona, history, complete=False)
-        if state.gave_up:
-            break
+        word = key[attempt.word]
+        if attempt.guess == word.answer:
+            letters.update(zip(word.cells(), word.answer))
+        gave_up = replay(words, persona, history, complete=False)[0].gave_up
     return replay(words, persona, history)[0]
 
 

@@ -1,268 +1,325 @@
-"""Run one development game or an immutable five-plus-three experiment."""
+"""Runs the five training rounds, the frozen final run and the comparison."""
 
 import json
-from datetime import date
+import tomllib
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
 from pathlib import Path
 
-import tomllib
 from pydantic import model_validator
 
-from .creator import edit_clues, propose
-from .grid import build
+from .coach import reflect
+from .creator import compose, draft, review
+from .learner import Clue, ReaderModel
 from .llm import Gateway
 from .models import LIMITS, MODELS, Puzzle, Record
 from .news import collect
-from .policy import START, decide, gap, metrics
-from .referee import play, replay, verify
+from .referee import play, verify
 from .storage import digest, read, write
 
 SEED = 42
+SEARCH = 160  # Layouts to try per search.
+ARMS = ("untrained", "reader model only", "notes only", "trained")
 
 
 class Plan(Record):
     training: tuple[date, ...]
+    test: tuple[date, ...]
     final: tuple[date, ...]
     submission: date
 
     @model_validator(mode="after")
-    def validate_dates(self):
-        all_days = self.training + self.final
-        if len(self.training) != 5 or len(self.final) != 3 or len(set(all_days)) != 8:
-            raise ValueError(
-                "Use five training dates and three different unseen final dates"
-            )
+    def check_dates(self):
+        days = self.training + self.test + self.final
+        if len(self.training) != 5 or len(self.final) != 3:
+            raise ValueError("Use five training dates and three final dates")
+        if len(set(days)) != len(days):
+            raise ValueError("Training, test and final dates must all be different")
         if (
-            max(all_days) >= self.submission
-            or (self.submission - max(self.final)).days != 1
+            max(days) != self.submission - timedelta(days=1)
+            or max(days) not in self.final
         ):
-            raise ValueError(
-                "Final dates must include the day before submission and all dates must precede it"
-            )
+            raise ValueError("The final dates must include the day before submission")
         return self
 
 
+class State(Record):
+    """Everything the creator has learned. Nothing else carries over between days."""
+
+    round: int = 0
+    notes: tuple[str, ...] = ()
+    games: tuple[tuple[str, tuple, bool], ...] = ()
+    used: tuple[str, ...] = ()
+
+    def model(self):
+        return ReaderModel([(who, Clue(*c), ok) for who, c, ok in self.games])
+
+
 def load_plan(file):
-    with file.open("rb") as f:
+    with Path(file).open("rb") as f:
         return Plan.model_validate(tomllib.load(f))
 
 
 def engine_version():
-    return digest(
-        {
-            p.name: p.read_text(encoding="utf-8")
-            for p in sorted(Path(__file__).parent.glob("*.py"))
-        }
-    )
+    here = Path(__file__).parent
+    return digest({p.name: p.read_text("utf-8") for p in sorted(here.glob("*.py"))})
 
 
 def lock(path, info):
+    """Refuse to mix results from different code, plans or models in one folder."""
     if path.exists():
         if read(path) != info:
             raise ValueError(
-                f"Run identity changed at {path}. Use a new --out directory."
+                f"{path} belongs to a different run. Use a new --out folder."
             )
     else:
         write(path, info)
 
 
-def run_day(
-    day,
-    puzzle_id,
-    mix,
-    folder,
-    *,
-    key_file=None,
-    news_dir=None,
-    offline=False,
-    client=None,
-    news_cache=None,
-):
-    folder.mkdir(parents=True, exist_ok=True)
-    store = news_cache or folder
-    if offline and not (store / "articles.json").exists() and not news_dir:
-        raise ValueError("No cached news in offline mode")
-    articles = collect(day, store, news_dir)
+def gap(score):
+    return max(5 - score, 0, score - 6)
+
+
+def summarise(scores):
+    return {
+        "hits": sum(gap(s) == 0 for s in scores),
+        "games": len(scores),
+        "mean_gap": round(sum(map(gap, scores)) / len(scores), 2),
+        "scores": list(scores),
+    }
+
+
+def run_day(day, name, state, out, folder, **options):
+    """Write one puzzle, play it as all three readers and save the result."""
+    result = folder / "result.json"
     lock(
         folder / "identity.json",
-        dict(
-            puzzle_id=puzzle_id,
-            date=str(day),
-            mix=list(mix),
-            articles=digest([a.model_dump(mode="json") for a in articles]),
-            model=MODELS,
-            engine=engine_version(),
-            seed=SEED,
-        ),
+        {
+            "name": name,
+            "day": str(day),
+            "creator": digest(state.model_dump(mode="json")),
+            "engine": engine_version(),
+            "models": MODELS,
+        },
     )
-    result = folder / "complete.json"
     if result.exists():
-        saved = read(result)
-        puzzle = Puzzle.model_validate(saved["puzzle"])
-        verify(puzzle, puzzle_id)
-        if puzzle.news_date != day:
-            raise ValueError("Checkpoint date mismatch")
-        return puzzle, tuple(saved["actual"])
-    if client is None:
-        client = Gateway(folder / "responses", key_file, offline)
-    # A baseline uses exactly the same saved candidate responses as the final run.
-    proposer = Gateway(store / "responses", offline=True) if news_cache else client
-    candidates = propose(articles, proposer)
-    solution = build(candidates, mix, SEED)
-    words = edit_clues(solution, articles, client)
-    lock(
-        folder / "locked-board.json",
-        dict(
-            grid=list(solution.grid), words=[w.model_dump(mode="json") for w in words]
-        ),
-    )
-    write(
-        folder / "evidence.json",
-        [
-            {
-                "id": w.id,
-                "bucket": c.bucket,
-                "evidence": c.evidence,
-                "url": w.source.url,
-            }
-            for w, c in zip(words, solution.candidates)
-        ],
-    )
-    games = tuple(play(words, articles, who, client) for who in LIMITS)
+        return read(result)
+    news_dir = options.pop("news_dir", None)
+    articles = collect(day, out / "news" / str(day), news_dir)
+    client = Gateway(out / "replies" / str(day), **options)
+    pool = review(draft(articles, state.notes, client), client)
+    made = compose(pool, state.model(), SEED + day.toordinal(), SEARCH, used=state.used)
+    with ThreadPoolExecutor(len(LIMITS)) as readers:
+        plays = tuple(
+            readers.map(lambda who: play(made.words, articles, who, client), LIMITS)
+        )
     puzzle = Puzzle(
-        puzzle_id=puzzle_id, news_date=day, grid=solution.grid, words=words, plays=games
+        puzzle_id=name, news_date=day, grid=made.grid, words=made.words, plays=plays
     )
-    verify(puzzle, puzzle_id)
+    verify(puzzle, name)
     write(
         result,
         {
             "puzzle": puzzle.model_dump(mode="json"),
-            "actual": solution.mix,
-            "candidate_count": len(candidates),
+            "clues": [list(c) for c in made.clues],
+            "evidence": list(made.evidence),
+            "expected": made.forecast,
+            "chance_on_target": made.on_target,
+            "pool": len(pool),
         },
     )
-    return puzzle, solution.mix
+    return read(result)
 
 
-def summary(puzzle):
-    scores = {p.persona: p.words_solved for p in puzzle.plays}
-    return dict(
-        news_date=str(puzzle.news_date),
-        scores=scores,
-        gave_up={p.persona: p.gave_up for p in puzzle.plays},
-        streaks={
-            p.persona: replay(puzzle.words, p.persona, p.attempts)[1]
-            for p in puzzle.plays
-        },
-        gaps={p: gap(s) for p, s in scores.items()},
+class Made:
+    """The saved puzzle in the shape the coach reads."""
+
+    def __init__(self, result):
+        self.puzzle = Puzzle.model_validate(result["puzzle"])
+        self.words = self.puzzle.words
+        self.clues = [Clue(*c) for c in result["clues"]]
+
+
+def learn(state, result, client):
+    """Turn one round of play into a better creator."""
+    made = Made(result)
+    games = [
+        (game.persona, tuple(clue), attempt.guess == word.answer)
+        for game in made.puzzle.plays
+        for attempt in game.attempts
+        for word, clue in zip(made.words, made.clues)
+        if attempt.word == word.id
+    ]
+    return State(
+        round=state.round + 1,
+        notes=reflect(list(state.notes), made, made.puzzle.plays, client),
+        games=state.games + tuple(games),
+        used=state.used + tuple(w.answer for w in made.words),
     )
 
 
-def feedback(puzzle, mix, actual, i):
-    record = summary(puzzle)
-    nxt, reason = decide(mix, actual, [record["scores"][who] for who in LIMITS])
-    record.update(round=i, requested=mix, actual=actual, next_mix=nxt, reason=reason)
-    return record
+def scores_of(result):
+    return {p["persona"]: p["words_solved"] for p in result["puzzle"]["plays"]}
 
 
-def train(plan, out, **opts):
-    mix = START
-    entries = []
-    train_dir = out / "train"
+def entry(before, after, result):
+    """One line of the improvement log."""
+    scores = scores_of(result)
+    expected = result["expected"]
+    levels = [c[2] for c in result["clues"]]
+    return {
+        "round": after.round,
+        "news_date": result["puzzle"]["news_date"],
+        "scores": scores,
+        "on_target": [who for who, s in scores.items() if gap(s) == 0],
+        "gave_up": [p["persona"] for p in result["puzzle"]["plays"] if p["gave_up"]],
+        "expected": expected,
+        "surprise": round(sum(abs(scores[w] - expected[w]) for w in scores) / 3, 2),
+        "wordings_used": {v: levels.count(v) for v in ("easy", "medium", "hard")},
+        "learned": after.model().beliefs(),
+        "notes_added": [n for n in after.notes if n not in before.notes],
+        "notes_dropped": [n for n in before.notes if n not in after.notes],
+    }
+
+
+def tell(e):
+    """What to watch while it runs."""
+    short = {w: w.removesuffix("_fan").replace("_", " ") for w in LIMITS}
+    print(f"\nRound {e['round']} · news of {e['news_date']}")
+    for who, s in e["scores"].items():
+        mark = (
+            "on target"
+            if who in e["on_target"]
+            else "too hard"
+            if s < 5
+            else "too easy"
+        )
+        quit = ", gave up" if who in e["gave_up"] else ""
+        print(
+            f"  {short[who]:<16} solved {s}, expected {e['expected'][who]} ({mark}{quit})"
+        )
+    for b in e["learned"][:3]:
+        print(
+            f"  learned: {b['what']} makes a clue {'easier' if b['effect'] > 0 else 'harder'}"
+        )
+    for n in e["notes_added"]:
+        print(f"  new note: {n}")
+
+
+def train(plan, out, **options):
+    state = State()
+    log = []
+    folder = out / "train"
     for i, day in enumerate(plan.training, 1):
-        puzzle, actual = run_day(
-            day, f"train-{i}", mix, train_dir / f"round-{i}", **opts
-        )
-        record = feedback(puzzle, mix, actual, i)
-        nxt, reason = record["next_mix"], record["reason"]
-        entries.append(record)
-        write(
-            train_dir / "improvement.jsonl",
-            "".join(json.dumps(e) + "\n" for e in entries),
-        )
-        write(train_dir / f"policy-{i}.json", dict(round=i, mix=nxt, model=MODELS))
-        print(day, record["scores"], reason, flush=True)
-        mix = nxt
-    lock(train_dir / "frozen.json", {"mix": list(mix), "model": MODELS, "round": 5})
-    return mix
+        where = folder / f"round-{i}"
+        result = run_day(day, f"train-{i}", state, out, where, **options)
+        saved = where / "creator.json"
+        if saved.exists():
+            after = State.model_validate(read(saved))
+        else:
+            keys = {k: v for k, v in options.items() if k != "news_dir"}
+            after = learn(state, result, Gateway(out / "replies" / str(day), **keys))
+            write(saved, after.model_dump(mode="json"))
+        log.append(entry(state, after, result))
+        write(folder / "improvement.jsonl", "".join(json.dumps(e) + "\n" for e in log))
+        tell(log[-1])
+        state = after
+    lock(folder / "creator.json", state.model_dump(mode="json"))
+    return state
 
 
-def evaluate(plan, out, baseline=False, **opts):
-    snapshot = read(out / "train" / "frozen.json")
-    if (
-        snapshot != read(out / "train" / "policy-5.json")
-        or snapshot["round"] != 5
-        or snapshot["model"] != MODELS
-    ):
-        raise ValueError("Training snapshot mismatch")
-    mode = "baseline" if baseline else "final"
-    if baseline and not (out / "final-summary.json").is_file():
-        raise ValueError("Complete all final puzzles before a baseline run")
-    mix = START if baseline else tuple(snapshot["mix"])
-    records = []
-    scores = []
+def trained(out):
+    path = out / "train/creator.json"
+    if not path.exists():
+        raise ValueError("Run train first")
+    return State.model_validate(read(path))
+
+
+def final(plan, out, **options):
+    """Three unseen days. The creator stays frozen and only avoids repeating answers."""
+    state = trained(out)
+    results = []
     for i, day in enumerate(plan.final, 1):
-        ident = f"{mode}-{i}"
-        news_cache = out / "work" / f"final-{i}" if baseline else None
-        puzzle, actual = run_day(
-            day, ident, mix, out / "work" / ident, news_cache=news_cache, **opts
+        name = f"final-{i}"
+        r = run_day(day, name, state, out, out / "final/work" / name, **options)
+        lock(out / "final" / f"{name}.json", r["puzzle"])
+        results.append(r)
+        print(
+            f"{name} · {day} · solved {scores_of(r)}, expected {r['expected']}",
+            flush=True,
         )
-        lock(out / mode / f"{ident}.json", puzzle.model_dump(mode="json"))
-        s = summary(puzzle)
-        scores.extend(s["scores"].values())
-        records.append(dict(s, requested=mix, actual=actual))
-        print(day, s["scores"], flush=True)
-    report = dict(days=records, metrics=metrics(scores))
-    if baseline:
-        final = read(out / "final-summary.json")
-        report["paired_gap_reduction"] = [
-            {k: b["gaps"][k] - f["gaps"][k] for k in LIMITS}
-            for b, f in zip(records, final["days"])
-        ]
-    write(out / f"{mode}-summary.json", report)
-    print(report["metrics"])
+        words = tuple(w["answer"] for w in r["puzzle"]["words"])
+        state = state.model_copy(update={"used": state.used + words})
+    report = summarise([s for r in results for s in scores_of(r).values()])
+    write(out / "final/summary.json", report)
+    print(f"On target in {report['hits']} of {report['games']} games")
+    return report
+
+
+def compare(plan, out, **options):
+    """Did learning help, and which part? Four creators, same unseen days."""
+    full = trained(out)
+    creators = {
+        "untrained": State(),
+        "reader model only": State(games=full.games),
+        "notes only": State(notes=full.notes),
+        "trained": State(games=full.games, notes=full.notes),
+    }
+
+    def one(job):
+        arm, day = job
+        folder = out / "compare" / arm.replace(" ", "-") / str(day)
+        return run_day(day, f"{arm}-{day}", creators[arm], out, folder, **dict(options))
+
+    jobs = [(arm, day) for day in plan.test for arm in ARMS]
+    with ThreadPoolExecutor(3) as pool:
+        results = dict(zip(jobs, pool.map(one, jobs)))
+    report = {"days": [str(d) for d in plan.test], "arms": {}}
+    for arm in ARMS:
+        rows = [results[arm, day] for day in plan.test]
+        scores = [s for r in rows for s in scores_of(r).values()]
+        misses = [abs(scores_of(r)[w] - r["expected"][w]) for r in rows for w in LIMITS]
+        report["arms"][arm] = {
+            **summarise(scores),
+            "mean_score": round(sum(scores) / len(scores), 2),
+            "mean_surprise": round(sum(misses) / len(misses), 2),
+        }
+        a = report["arms"][arm]
+        print(
+            f"{arm:<18} on target {a['hits']}/{a['games']}, mean gap {a['mean_gap']}",
+            flush=True,
+        )
+    write(out / "compare/summary.json", report)
     return report
 
 
 def run(args):
     out = args.out
-    opts = dict(key_file=args.key_file, news_dir=args.news_dir, offline=args.offline)
-    if args.command == "dev":
-        if len(args.date) != len(set(args.date)):
-            raise ValueError("Development dates must be distinct")
-        if (out / "experiment.json").exists():
-            reserved = read(out / "experiment.json")["plan"]
-            if any(
-                str(day) in reserved["training"] + reserved["final"]
-                for day in args.date
-            ):
-                raise ValueError("This date belongs to the official experiment")
-        mix = START
-        for i, day in enumerate(args.date, 1):
-            where = out / "dev" / str(day)
-            p, actual = run_day(day, "development", mix, where, **opts)
-            record = feedback(p, mix, actual, i)
-            write(where / "puzzle.json", p.model_dump(mode="json"))
-            write(where / "feedback.json", record)
-            print(where / "puzzle.json", record["scores"], record["reason"], flush=True)
-            mix = record["next_mix"]
+    options = dict(key_file=args.key_file, news_dir=args.news_dir, offline=args.offline)
+    if args.command == "try":
+        state = trained(out) if args.trained else State()
+        kind = "trained" if args.trained else "untrained"
+        r = run_day(
+            args.date,
+            f"try-{args.date}",
+            state,
+            out,
+            out / "try" / kind / str(args.date),
+            **options,
+        )
+        for w in r["puzzle"]["words"]:
+            print(f"  {w['id']:<4}{w['answer']:<11}{w['clue']}")
+        print("  solved", scores_of(r), "expected", r["expected"])
         return
     plan = load_plan(args.plan)
-    for day in plan.training + plan.final:
-        if (out / "dev" / str(day)).exists():
-            raise ValueError(
-                f"{day} is a development date. Keep all experiment days separate."
-            )
-    identity = {
-        "plan": plan.model_dump(mode="json"),
-        "engine": engine_version(),
-        "model": MODELS,
-        "seed": SEED,
-        "news_dir": str(args.news_dir.resolve()) if args.news_dir else None,
-    }
-    if args.command != "train" and not (out / "experiment.json").exists():
-        raise ValueError("Run train first")
-    lock(out / "experiment.json", identity)
-    if args.command == "train":
-        train(plan, out, **opts)
-    else:
-        evaluate(plan, out, baseline=args.command == "baseline", **opts)
+    lock(
+        out / "experiment.json",
+        {
+            "plan": plan.model_dump(mode="json"),
+            "engine": engine_version(),
+            "models": MODELS,
+        },
+    )
+    {"train": train, "final": final, "compare": compare}[args.command](
+        plan, out, **options
+    )
