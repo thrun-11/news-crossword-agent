@@ -89,3 +89,18 @@ I report both with a 95% range, found by resampling whole days. If the range for
 ### Rules
 
 The rules from test 1 still apply. Whatever this test shows, there will be no third version. The final puzzles come from this creator.
+
+### What happened
+
+All 288 puzzles were played as planned, without interruption.
+
+| Creator | Games on target | Average miss | Prediction error |
+|---|---:|---:|---:|
+| Untrained | 145 of 432 (34%) | 1.25 | 1.56 |
+| Trained | 224 of 432 (52%) | 0.79 | 1.24 |
+
+- **The improvement held up.** The trained creators cut the average miss by 0.45 words. The 95% range is 0.30 to 0.62, which excludes zero. They did better on all 12 days, and so did each of the three trainings on average (0.65, 0.36 and 0.35).
+- **Better prediction is not proven here.** The error fell by 0.32 words, but the range runs from -0.01 to 0.63.
+- **My guess was wrong in a good way.** I expected a smaller gain than test 1's 0.42 words.
+
+The results are in `evidence/test-2`.
