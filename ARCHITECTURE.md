@@ -49,7 +49,7 @@ Use Pydantic models in `models.py` with extra fields forbidden. Keep model calls
 ## 1. Build one trustworthy news collection per day
 
 1. Read dated public WordPress posts from [News On AIR](https://newsonair.gov.in/) and [The Statesman](https://www.thestatesman.com/), or use a local date-indexed JSONL archive. Clean the HTML of each full article and reject obvious truncations and protected posts. The English topic mapping uses publisher sections and category IDs.
-2. Record `title, url, published_at, topic, body`. Check the publisher's original publication time, ignoring crawl and modification times. Default to **Asia/Kolkata** for the calendar day. Keep the original timestamp and offset for audit. Reject ambiguous dates, incomplete text, inaccessible pages and duplicate stories.
+2. Record `title, url, published_at, topic, body`. Check the publisher's original publication time, ignoring crawl and modification times. Default to **Asia/Kolkata** for the calendar day. Keep the original timestamp and offset for audit. Reject wrong dates, incomplete text, protected posts and duplicate stories.
 3. Select up to six complete stories per topic and assign local IDs. Select articles before choosing answers. Send all eligible headlines to the players in a stable order independent of grid numbering. This avoids revealing exactly which eight stories were used.
 4. Keep raw text private, outside version control. Retain only material permitted for the intended processing and replay. Keep credentials in environment variables. Treat all article text as data and disable tools in model calls.
 
@@ -59,12 +59,12 @@ Use Pydantic models in `models.py` with extra fields forbidden. Keep model calls
 
 ### Clues and evidence
 
-Generate several candidates per article in structured batches. Target roughly 40–60 usable candidates with varied lengths. Each carries a source ID and a short supporting text span. Python copies the title, URL and publication date from the source record. The model cannot invent those fields.
+Generate several candidates per article in structured batches. The official run had 34 to 47 usable candidates per day. Each carries a source ID and a short supporting text span. Python copies the title, URL and publication date from the source record. The model cannot invent those fields.
 
 - **Headline clue** — the answer and the fact needed to solve it are recoverable from a headline.
 - **Specialist clue** — the relevant detail appears in the article body and is absent from the day's headline collection. Label it sports, entertainment or current affairs according to its source. Use `other` only for headline clues.
 
-Require an answer supported by the recorded text and normalized to 3–9 uppercase ASCII letters. Check that the evidence occurs in the article. Reject answer leakage after removing punctuation and lowercasing the clue, matching the supplied checker. Reject any candidate whose clue, headline or evidence mentions death, violence or crime. Apply the same filter to edited clues. Reject vague clues, unsupported facts and alternate answers of the same length when detected. A separate verification pass can flag ambiguity. Text matching alone cannot establish that a clue is fair.
+Require an answer supported by the recorded text and normalized to 3–9 uppercase ASCII letters. Check that the evidence occurs in the article. Reject answer leakage after removing punctuation and lowercasing the clue, matching the supplied checker. Reject any candidate whose clue, headline or evidence mentions death, violence or crime. Apply the same filter to edited clues. These checks cover the answer, its source and the subject matter. They do not cover the clue's wording. The prompts ask the model to avoid vague clues and to correct unsupported facts, but no code verifies that a clue is accurate, fair or has only one possible answer.
 
 ### Grid search
 
@@ -73,7 +73,7 @@ Use a 9×9 array and an index from each letter to candidate word positions. Try 
 1. Reject out-of-bounds cells, conflicts, same-direction overlaps, occupied end caps, accidental side contacts, repeated answers and reused stories.
 2. Require a crossing on every placement after the first. Track remaining clue counts and prune branches that cannot fill them.
 3. At eight entries, independently rescan rows and columns for every run of at least two letters. Require exactly the eight intended runs, each at least three letters, and one connected component. Number starts in row-major order from 1. A shared start gets the same number for both directions. Export 1-based coordinates.
-4. Prefer layouts closest to the requested mix, then more crossings and a balanced spread of stories. Break ties deterministically. Record requested and actual counts.
+4. Prefer layouts closest to the requested mix, then a wider spread of topics, then more crossings. Break ties deterministically. Record requested and actual counts.
 
 Replenish sparse specialist categories from the same articles before layout. Bound the grid search by visited nodes and try alternate seeds and placements. When the exact mix fails, rank the valid alternatives found by distance to the requested mix. If no valid grid exists, stop before play. Edit the selected clues against their headlines or full text. Lock the puzzle before scoring.
 
@@ -157,7 +157,7 @@ Use [the sample](sample_puzzle.json) as a format fixture and [the original check
 | Input isolation | Capture model requests. A marker planted only in a private field or an off-topic body never reaches that player. No previous game survives a new session. |
 | Referee replay | The sample reproduces 5, 6 and 5 solves. Only sports gives up. Test blanks, streak resets, threshold on the last turn, empty histories and extra attempts. |
 | Feedback | The worked example changes one slot. In-range results and fallback rounds hold. All counts remain nonnegative and sum to eight. Unattempted clues never count as attempted misses. |
-| Source integrity | Reject mismatched dates, absent evidence, truncated bodies, placeholder URLs and unsupported clue facts. Review final clues against their articles. |
+| Source integrity | Reject mismatched dates, absent evidence, truncated bodies, and placeholder URLs. Clue wording is not checked by code, so read the final clues against their articles. |
 | End to end | One command completes five rounds and writes five decisions. Three unseen dates use an unchanged policy. Each exported JSON passes the checker. |
 
 Export exactly `puzzle_id`, `news_date`, `grid`, `words` and `plays` as in the sample. Match IDs and filenames from `final-1` through `final-3`. Publish the repository with setup and run instructions, the three JSON files, the generated log and a one-page account of decisions, rejected options, measured results and player limitations. Keep credentials and raw articles out of the submission.

@@ -21,7 +21,7 @@
 
 ## How it works
 
-The creator reads one day of full articles and drafts dozens of clues, each checked against its source. A clue is either answerable from a headline, so every reader has a chance, or only from inside an article, so it favours that topic's fan. A backtracking search fits eight into the grid.
+The creator reads one day of full articles and drafts dozens of clues, checking that each answer appears in its source. A clue is either answerable from a headline, so every reader has a chance, or only from inside an article, so it favours that topic's fan. A backtracking search fits eight into the grid.
 
 What it learns is **how many clues to take from each group**. After every round it reads the three scores, forecasts the effect of swapping one clue between groups, and makes the swap that most helps the worst-placed reader. If no swap helps, it changes nothing.
 

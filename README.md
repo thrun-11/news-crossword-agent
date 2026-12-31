@@ -73,7 +73,7 @@ In the log, a mix such as `[4, 1, 1, 2]` counts clues in this order: headline, s
 | Module | Job |
 |---|---|
 | `news.py` | Collects dated full articles from News On AIR and The Statesman |
-| `creator.py` | Finds answers, writes clues, checks each against its source and polishes the chosen eight |
+| `creator.py` | Finds answers, checks that each appears in its source, writes clues and polishes the chosen eight |
 | `grid.py` | Places eight connected words by backtracking |
 | `player.py` | Builds what each reader may see and picks its guesses |
 | `referee.py` | Scores guesses and enforces the give-up rules. The only code that sees guesses and answers together. |
