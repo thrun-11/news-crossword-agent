@@ -116,6 +116,16 @@ class ReaderModel:
         return sorted(found, key=lambda b: -abs(b["effect"]))
 
 
+def changes(before, after, least=0.15):
+    """What one round of play taught the creator, biggest shift first."""
+    moved = [
+        {"what": name, "before": round(a, 2), "after": round(b, 2)}
+        for name, a, b in zip(FEATURES[1:], before.weights[1:], after.weights[1:])
+        if abs(b - a) >= least
+    ]
+    return sorted(moved, key=lambda m: -abs(m["after"] - m["before"]))
+
+
 def score_chances(chances, limit):
     """Chance of each score from 0 to 8, allowing for giving up after a losing run.
 

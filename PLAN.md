@@ -1,12 +1,14 @@
-# Test plan, written before the official run
+# Test plans and what they showed
 
-I wrote this plan before running the official experiment, so the result cannot shape the question. The commit date shows when.
+I wrote each plan before running its test, so a result could not shape the question. The commit dates show when. Test 1 appears exactly as first published, followed by its result. Test 2 comes after it.
 
-## The question
+# Test 1: does learning help, and which part?
+
+### The question
 
 Does the creator make better puzzles because it learned from play? A good puzzle lets each of the three readers solve 5 or 6 of its 8 words.
 
-## The days
+### The days
 
 | Use | News from | Why |
 |---|---|---|
@@ -18,24 +20,72 @@ Does the creator make better puzzles because it learned from play? A good puzzle
 
 The news feeds carried too few full stories on November 17, 21 and 30 and December 5 and 12.
 
-## What is compared
+### What is compared
 
 Each test day, the same three readers play 12 puzzles from an untrained creator and 12 from trained ones, four from each training. That is 432 games on each side. A third version, with 216 games, has the learned model of its readers but not its writing notes. It shows what the notes add.
 
-## How success is judged
+### How success is judged
 
 1. **Main measure: how far scores miss the 5–6 target.** Solving 3 is a miss of 2, and so is solving 8. The trained creators should miss by less than the untrained one on the same days.
 2. **Second measure: how well the creator predicts its readers' scores.** This shows whether it understands them, even when a game is decided by luck.
 
 For both I report the average difference with a 95% range, found by resampling whole days. If the range includes zero, I will say that improvement is not proven.
 
-## What I expect
+### What I expect
 
 I replayed the training several hundred times in a simulator fitted to my development games. The untrained creator missed by about 0.6 words and the trained one by about 0.5. A creator with perfect knowledge of its readers would still miss by about 0.45, because some luck never goes away. So I expect a real but modest gain, about 0.1 words, and I may not be able to prove it with this many games.
 
-## Rules
+### Rules
 
 - Nothing changes after training starts: no code, prompts, settings or models.
 - Every test day counts. No day or puzzle is dropped or rerun because of its score.
 - The three final puzzles are the first valid ones the trained creator makes, whatever their scores.
 - A failed connection may be retried. A finished puzzle may not.
+
+### What happened
+
+All 360 puzzles were played as planned. The run paused after nine test days because the model credit ran out, and resumed with the same code on the remaining three. I had not looked at any test scores at that point.
+
+| Creator | Games on target | Average miss | Prediction error |
+|---|---:|---:|---:|
+| Untrained | 170 of 432 (39%) | 1.10 | 1.65 |
+| Reader model and notes | 199 of 432 (46%) | 0.83 | 1.32 |
+| Reader model only | 118 of 216 (55%) | 0.69 | 1.17 |
+
+- **The full creator is not proven.** It cut the average miss by 0.28 words, but the 95% range runs from -0.01 to 0.59 and includes zero. It did predict its readers better, by 0.32 (0.15 to 0.50).
+- **The reader model on its own helped clearly.** It cut the average miss by 0.42 words (0.22 to 0.64) and was better on 11 of 12 days.
+- **The notes did not help.** With them, the average miss was 0.14 words worse (-0.04 to 0.33).
+
+The code for this test is tagged `test-1`. Its results are in `evidence/test-1`.
+
+# Test 2: does the simpler creator hold up?
+
+### What changed, and why a second test
+
+After test 1 I removed the notes. The creator now learns only its reader model. I also made the improvement log explain each change. Nothing else about how it writes, chooses or learns is different.
+
+I picked this version because it scored best, and a version picked that way usually looks a little better than it is. So it needs a fresh test, on days nobody has used.
+
+### The days
+
+| Use | News from |
+|---|---|
+| Training | November 10 and 25–28. This creator writes the puzzles I submit. |
+| Two repeat trainings | November 4–6, 8 and 9, then October 29 and 30 and November 1–3 |
+| Test, 12 days | October 12, 14–16, 18–21, 23 and 25–27 |
+| Final three puzzles | December 31, January 1 and January 2 |
+
+I chose the days by one rule: the feeds carried at least 16 full stories.
+
+### What is compared, and how it is judged
+
+Each test day, the readers play 12 puzzles from an untrained creator and 12 from trained ones, four from each training. That is 432 games on each side.
+
+1. **Main measure:** the trained creators miss the 5–6 target by less than the untrained one on the same days.
+2. **Second measure:** they predict their readers' scores more accurately.
+
+I report both with a 95% range, found by resampling whole days. If the range for the main measure includes zero, I will say the improvement is not proven. I expect a gain a little smaller than the 0.42 words in test 1.
+
+### Rules
+
+The rules from test 1 still apply. Whatever this test shows, there will be no third version. The final puzzles come from this creator.

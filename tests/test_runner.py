@@ -94,12 +94,6 @@ class World:
             for c in clues
         ]
 
-    def reflect(self, prompt):
-        n = json.loads(prompt[prompt.index('{"notes') :])["notes so far"]
-        return [
-            dict(note=t) for t in (n + [f"General lesson number {len(n) + 1}"])[-6:]
-        ]
-
 
 class RunTests(unittest.TestCase):
     @classmethod
@@ -121,7 +115,7 @@ class RunTests(unittest.TestCase):
         with (
             patch("crossword.runner.Gateway", return_value=cls.world),
             patch("crossword.runner.SEARCH", 20),
-            patch("crossword.runner.COPIES", {"reader model only": 1, "trained": 2}),
+            patch("crossword.runner.COPIES", 2),
             redirect_stdout(io.StringIO()) as cls.printed,
         ):
             cls.state = train(PLAN, cls.out)
@@ -145,23 +139,22 @@ class RunTests(unittest.TestCase):
         self.assertEqual([e["round"] for e in log], [1, 2, 3, 4, 5])
         self.assertEqual(self.state.round, 5)
         for e in log:
-            for part in (
-                "scores",
-                "expected",
-                "learned",
-                "notes_added",
-                "notes_dropped",
-            ):
+            for part in ("scores", "expected", "planned", "changed", "believes"):
                 self.assertIn(part, e)
 
     def test_it_discovers_that_plain_wording_gets_solved(self):
         first, last = self.log()[0], self.log()[-1]
         sports, film, affairs = first["expected"].values()
         self.assertTrue(3 < sports < film < affairs < 4)  # Coin flips, minus quitting.
-        self.assertIn("test solver", last["learned"][0]["what"])
-        plain = "easy"
-        self.assertGreater(last["wordings_used"][plain], 3)
+        self.assertIn("test solver", last["believes"][0]["what"])
+        self.assertGreater(last["planned"]["likely solved"], 3)
         self.assertLess(last["surprise"], 1)
+
+    def test_the_log_can_be_read_by_a_person(self):
+        text = (self.out / "train/improvement.md").read_text()
+        self.assertEqual(text.count("## Round"), 5)
+        for part in ("Sports fan", "What the creator changed", "test solver"):
+            self.assertIn(part, text)
 
     def test_a_finished_run_resumes_without_new_calls(self):
         self.assertEqual(self.trained_calls, self.resumed_calls)
@@ -185,7 +178,7 @@ class RunTests(unittest.TestCase):
 
     def test_comparison_repeats_training_and_reports_uncertainty(self):
         arms = self.comparison["arms"]
-        self.assertEqual(set(arms), {"untrained", "reader model only", "trained"})
+        self.assertEqual(set(arms), {"untrained", "trained"})
         self.assertEqual(self.comparison["trainings"], 2)
         # Two days, three readers: a fair number of games on each side.
         self.assertEqual(arms["untrained"]["games"], arms["trained"]["games"])
@@ -220,7 +213,7 @@ class RunTests(unittest.TestCase):
         for label, model, prompt in self.world.calls:
             if label.startswith("scan"):
                 self.assertFalse(answers & set(re.findall("[A-Z]{3,}", prompt)))
-                for secret in ("https://", "lesson number", "fame", "easy"):
+                for secret in ("https://", "fame", "easy"):
                     self.assertNotIn(secret, prompt)
 
     def test_each_job_uses_its_own_model(self):
@@ -228,7 +221,7 @@ class RunTests(unittest.TestCase):
         for label, model, _ in self.world.calls:
             used.setdefault(label.split("-")[0], set()).add(model)
         self.assertEqual(
-            used["draft"] | used["proof"] | used["trial"] | used["reflect"],
+            used["draft"] | used["proof"] | used["trial"],
             {CREATOR_MODEL},
         )
         self.assertEqual(used["review"], {CRITIC_MODEL})
@@ -253,7 +246,6 @@ class PlanTests(unittest.TestCase):
                 Plan(**{**good, **change})
 
     def test_a_new_creator_knows_nothing(self):
-        self.assertEqual(State().notes, ())
         self.assertEqual(State().model().beliefs(), [])
 
 

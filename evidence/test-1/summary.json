@@ -1,0 +1,70 @@
+{
+  "days": [
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24"
+  ],
+  "trainings": 3,
+  "arms": {
+    "untrained": {
+      "games": 432,
+      "hits": 170,
+      "average_score": 4.57,
+      "miss": 1.1,
+      "forecast_error": 1.65
+    },
+    "reader model only": {
+      "games": 216,
+      "hits": 118,
+      "average_score": 4.98,
+      "miss": 0.69,
+      "forecast_error": 1.17,
+      "miss_reduced_by": 0.42,
+      "miss_reduced_range": [
+        0.22,
+        0.64
+      ],
+      "forecast_error_reduced_by": 0.48,
+      "forecast_error_reduced_range": [
+        0.21,
+        0.74
+      ],
+      "by_training": [
+        0.47,
+        0.38,
+        0.41
+      ]
+    },
+    "trained": {
+      "games": 432,
+      "hits": 199,
+      "average_score": 5.01,
+      "miss": 0.83,
+      "forecast_error": 1.32,
+      "miss_reduced_by": 0.28,
+      "miss_reduced_range": [
+        -0.01,
+        0.59
+      ],
+      "forecast_error_reduced_by": 0.32,
+      "forecast_error_reduced_range": [
+        0.15,
+        0.5
+      ],
+      "by_training": [
+        0.38,
+        0.1,
+        0.34
+      ]
+    }
+  }
+}

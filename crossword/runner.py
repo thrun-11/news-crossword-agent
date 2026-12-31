@@ -9,9 +9,8 @@ from random import Random
 
 from pydantic import model_validator
 
-from .coach import reflect
 from .creator import finish, gather, trial
-from .learner import Clue, ReaderModel
+from .learner import Clue, ReaderModel, changes
 from .llm import Gateway
 from .models import LIMITS, MODELS, Puzzle, Record
 from .news import collect
@@ -23,7 +22,12 @@ SEED = 42
 SEARCH = 160  # Layouts to try per search.
 # Puzzles per test day from each trained creator. The untrained one writes as many
 # as all the trained ones together, so both sides play the same number of games.
-COPIES = {"reader model only": 2, "trained": 4}
+COPIES = 4
+READER = {
+    "sports_fan": "Sports fan",
+    "entertainment_fan": "Entertainment fan",
+    "current_affairs_fan": "Current affairs fan",
+}
 
 
 class Plan(Record):
@@ -54,7 +58,6 @@ class State(Record):
     """Everything the creator has learned. Nothing else carries over between days."""
 
     round: int = 0
-    notes: tuple[str, ...] = ()
     games: tuple[tuple[str, tuple, bool, int], ...] = ()
     used: tuple[str, ...] = ()
 
@@ -124,7 +127,7 @@ def run_day(day, name, state, out, folder, copy=0, **options):
     news_dir = options.pop("news_dir", None)
     articles = collect(day, out / "news" / str(day), news_dir)
     client = Gateway(out / "replies" / str(day), **options)
-    pool = trial(gather(articles, state.notes, client), articles, client)
+    pool = trial(gather(articles, client), articles, client)
     made = finish(
         pool,
         state.model(),
@@ -155,30 +158,24 @@ def run_day(day, name, state, out, folder, copy=0, **options):
     return read(result)
 
 
-class Made:
-    """The saved puzzle in the shape the coach reads."""
-
-    def __init__(self, result):
-        self.puzzle = Puzzle.model_validate(result["puzzle"])
-        self.words = self.puzzle.words
-        self.clues = [Clue(*c) for c in result["clues"]]
-
-
-def learn(state, result, client):
+def learn(state, result):
     """Turn one round of play into a better creator."""
-    made = Made(result)
+    puzzle = Puzzle.model_validate(result["puzzle"])
+    clues = {w.id: (w.answer, c) for w, c in zip(puzzle.words, result["clues"])}
     games = [
-        (game.persona, tuple(clue), attempt.guess == word.answer, state.round + 1)
-        for game in made.puzzle.plays
-        for attempt in game.attempts
-        for word, clue in zip(made.words, made.clues)
-        if attempt.word == word.id
+        (
+            game.persona,
+            tuple(clues[a.word][1]),
+            a.guess == clues[a.word][0],
+            state.round + 1,
+        )
+        for game in puzzle.plays
+        for a in game.attempts
     ]
     return State(
         round=state.round + 1,
-        notes=reflect(list(state.notes), made, made.puzzle.plays, client),
         games=state.games + tuple(games),
-        used=state.used + tuple(w.answer for w in made.words),
+        used=state.used + tuple(w.answer for w in puzzle.words),
     )
 
 
@@ -190,7 +187,11 @@ def entry(before, after, result):
     """One line of the improvement log."""
     scores = scores_of(result)
     expected = result["expected"]
-    levels = [c[-1] for c in result["clues"]]
+    model = before.model()
+    chances = [
+        sum(model.chance(who, Clue(*c)) for who in LIMITS) / len(LIMITS)
+        for c in result["clues"]
+    ]
     return {
         "round": after.round,
         "news_date": result["puzzle"]["news_date"],
@@ -199,35 +200,39 @@ def entry(before, after, result):
         "gave_up": [p["persona"] for p in result["puzzle"]["plays"] if p["gave_up"]],
         "expected": expected,
         "surprise": round(sum(abs(scores[w] - expected[w]) for w in scores) / 3, 2),
-        "wordings_used": {v: levels.count(v) for v in ("easy", "medium", "hard")},
-        "learned": after.model().beliefs(),
-        "notes_added": [n for n in after.notes if n not in before.notes],
-        "notes_dropped": [n for n in before.notes if n not in after.notes],
+        "planned": {
+            "likely solved": sum(c >= 0.7 for c in chances),
+            "toss-ups": sum(0.4 < c < 0.7 for c in chances),
+            "likely missed": sum(c <= 0.4 for c in chances),
+        },
+        "changed": changes(model, after.model()),
+        "believes": after.model().beliefs(),
     }
 
 
 def tell(e):
-    """What to watch while it runs."""
-    short = {w: w.removesuffix("_fan").replace("_", " ") for w in LIMITS}
-    print(f"\nRound {e['round']} · news of {e['news_date']}")
+    """One round in plain words, for the terminal and the readable log."""
+    lines = [f"## Round {e['round']}: news of {e['news_date']}", ""]
+    plan = ", ".join(f"{n} {kind}" for kind, n in e["planned"].items())
+    lines.append(f"The creator planned this mix of clues: {plan}.")
+    lines.append("")
     for who, s in e["scores"].items():
-        mark = (
-            "on target"
-            if who in e["on_target"]
-            else "too hard"
-            if s < 5
-            else "too easy"
+        mark = "on target" if gap(s) == 0 else "too hard" if s < 5 else "too easy"
+        left = ", gave up" if who in e["gave_up"] else ""
+        lines.append(
+            f"- {READER[who]} solved {s} of 8, expected {e['expected'][who]} ({mark}{left})"
         )
-        quit = ", gave up" if who in e["gave_up"] else ""
-        print(
-            f"  {short[who]:<16} solved {s}, expected {e['expected'][who]} ({mark}{quit})"
+    lines += ["", "What the creator changed:", ""]
+    for m in e["changed"]:
+        now = "easier" if m["after"] > 0 else "harder"
+        more = "more" if abs(m["after"]) > abs(m["before"]) else "less"
+        lines.append(
+            f"- Now {more} sure this makes a clue {now}: {m['what']}"
+            f" ({m['before']:+} to {m['after']:+})"
         )
-    for b in e["learned"][:3]:
-        print(
-            f"  learned: {b['what']} makes a clue {'easier' if b['effect'] > 0 else 'harder'}"
-        )
-    for n in e["notes_added"]:
-        print(f"  new note: {n}")
+    if not e["changed"]:
+        lines.append("- Nothing. The games went as its beliefs predicted.")
+    return "\n".join(lines)
 
 
 def train(plan, out, days=None, folder=None, **options):
@@ -238,16 +243,15 @@ def train(plan, out, days=None, folder=None, **options):
     for i, day in enumerate(days or plan.training, 1):
         where = folder / f"round-{i}"
         result = run_day(day, f"train-{i}", state, out, where, **options)
-        saved = where / "creator.json"
-        if saved.exists():
-            after = State.model_validate(read(saved))
-        else:
-            keys = {k: v for k, v in options.items() if k != "news_dir"}
-            after = learn(state, result, Gateway(out / "replies" / str(day), **keys))
-            write(saved, after.model_dump(mode="json"))
+        after = learn(state, result)
+        write(where / "creator.json", after.model_dump(mode="json"))
         log.append(entry(state, after, result))
         write(folder / "improvement.jsonl", "".join(json.dumps(e) + "\n" for e in log))
-        tell(log[-1])
+        told = [tell(e) for e in log]
+        write(
+            folder / "improvement.md", "\n\n".join(["# Improvement log", *told]) + "\n"
+        )
+        print("\n" + told[-1], flush=True)
         state = after
     lock(folder / "creator.json", state.model_dump(mode="json"))
     return state
@@ -293,19 +297,15 @@ def compare(plan, out, **options):
         creators.append(train(plan, out, days, folder, **options))
     jobs = []
     for day in plan.test:
-        for copy in range(COPIES["trained"] * len(creators)):
+        for copy in range(COPIES * len(creators)):
             jobs.append(("untrained", 0, copy, day, State()))
-        for n, c in enumerate(creators, 1):
-            blank = State(games=c.games, round=c.round)
-            for arm, state in (("reader model only", blank), ("trained", c)):
-                for copy in range(COPIES[arm]):
-                    jobs.append(
-                        (arm, n, copy, day, state.model_copy(update={"used": ()}))
-                    )
+        for n, state in enumerate(creators, 1):
+            fresh = state.model_copy(update={"used": ()})
+            jobs += [("trained", n, copy, day, fresh) for copy in range(COPIES)]
 
     def one(job):
         arm, n, copy, day, state = job
-        name = f"{arm.replace(' ', '-')}-{n}-{copy + 1}"
+        name = f"{arm}-{n}-{copy + 1}"
         folder = out / "compare/puzzles" / str(day) / name
         return run_day(day, f"{name}-{day}", state, out, folder, copy, **options)
 
@@ -341,7 +341,7 @@ def weigh(results, days, trainings):
         return sum(measures[measure](*g) for g in rows) / len(rows)
 
     report = {"days": [str(d) for d in days], "trainings": trainings, "arms": {}}
-    for arm in ("untrained", *COPIES):
+    for arm in ("untrained", "trained"):
         rows = games(arm)
         a = report["arms"][arm] = {
             "games": len(rows),

@@ -4,7 +4,6 @@ from threading import Lock
 from datetime import date
 
 from check_puzzle import check
-from crossword.coach import MAX_NOTES, reflect, study
 from crossword.creator import (
     compose,
     draft,
@@ -16,7 +15,7 @@ from crossword.creator import (
 )
 from crossword.grid import layouts, number
 from crossword.learner import Clue, ReaderModel
-from crossword.models import LIMITS, TOPICS, Article, Attempt, Candidate, Play
+from crossword.models import LIMITS, TOPICS, Article, Candidate
 
 DAY = date(2026, 12, 10)
 ANSWERS = """ROCKETS LORING COMET MAVREN TOWER BRENOR EAGLE VESPAR BUDGET MEDAL SINGER
@@ -134,23 +133,13 @@ class DraftTests(unittest.TestCase):
     def test_every_wording_must_tie_back_to_the_news(self):
         """An easy clue still has to be about today, not a trivia question."""
         client = Client([self.ROW])
-        draft([article(0, body="Mavren won.")], [], client)
+        draft([article(0, body="Mavren won.")], client)
         self.assertIn(
             "Every clue must be tied to the event in the story", client.prompts[0]
         )
         reviewer = Client([{"id": "0", **ReviewTests.OK, "drop": "easy"}])
         self.assertNotIn("easy", review(POOL[:1], reviewer)[0].clues)
         self.assertIn("could have run on any other day", reviewer.prompts[0])
-
-    def test_lessons_reach_the_writer(self):
-        client = Client([self.ROW])
-        draft(
-            [article(0, body="Mavren won.")], ["Name the city, not the venue."], client
-        )
-        self.assertIn("Name the city, not the venue.", client.prompts[0])
-        client = Client([self.ROW])
-        draft([article(0, body="Mavren won.")], [], client)
-        self.assertNotIn("notes from earlier puzzles", client.prompts[0])
 
 
 class ReviewTests(unittest.TestCase):
@@ -257,7 +246,7 @@ class GatherTests(unittest.TestCase):
             article(i, f"Item {i}", f"{ANSWERS[i]} {ANSWERS[i + 15]} spoke.")
             for i in range(15)
         ]
-        return gather(days, (), Client(reply))
+        return gather(days, Client(reply))
 
     def test_a_healthy_day_needs_one_round_of_drafting(self):
         self.assertEqual(len(self.gather(lambda e: "ok")), 15)
@@ -358,53 +347,6 @@ class ProofreadTests(unittest.TestCase):
 
     def test_an_impossible_proofreader_cannot_stop_the_presses(self):
         self.assertEqual(len(self.finish(lambda e: "unclear").words), 8)
-
-
-class CoachTests(unittest.TestCase):
-    def setUp(self):
-        self.puzzle = compose(POOL, ReaderModel([]), seed=2, want=5)
-        w = self.puzzle.words
-        self.plays = [
-            Play(
-                persona="sports_fan",
-                attempts=(
-                    Attempt(word=w[0].id, guess=w[0].answer),
-                    Attempt(word=w[1].id, guess="WRONG"),
-                    Attempt(word=w[2].id, guess=""),
-                ),
-                gave_up=False,
-                words_solved=1,
-            )
-        ]
-
-    def test_study_says_what_happened_to_each_clue(self):
-        rows = study(self.puzzle, self.plays)
-        self.assertEqual(
-            [r["sports_fan"] for r in rows[:4]],
-            ["solved", "guessed WRONG", "left blank", "never reached"],
-        )
-
-    def notes(self, *texts):
-        client = Client([{"note": t} for t in texts])
-        return reflect(["Old note."], self.puzzle, self.plays, client), client
-
-    def test_notes_replace_the_old_ones(self):
-        got, client = self.notes("Give the surname when asking for a first name.")
-        self.assertEqual(got, ["Give the surname when asking for a first name."])
-        for part in ("Old note.", "guessed WRONG", "never reached"):
-            self.assertIn(part, client.prompts[0])
-
-    def test_notes_stay_short_and_general(self):
-        answer = self.puzzle.words[0].answer.title()
-        for bad in (
-            ["word " * 40],
-            ["A fair note."] * (MAX_NOTES + 1),
-            [f"Avoid asking for {answer} again."],
-            ["Balance the set so every reader solves five or six."],
-            ["Interleave sports and film clues."],
-        ):
-            with self.assertRaises(ValueError):
-                self.notes(*bad)
 
 
 if __name__ == "__main__":

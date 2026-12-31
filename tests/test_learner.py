@@ -4,6 +4,7 @@ import unittest
 from crossword.learner import (
     Clue,
     ReaderModel,
+    changes,
     on_target,
     score_chances,
 )
@@ -107,6 +108,16 @@ class ReaderModelTests(unittest.TestCase):
     def test_same_evidence_gives_the_same_model(self):
         rows = simulate(lambda who, c: 0.6, 40)
         self.assertEqual(ReaderModel(rows).weights, ReaderModel(rows).weights)
+
+    def test_says_what_changed_after_a_round(self):
+        """The improvement log needs the difference, not just the final state."""
+        rows = simulate(lambda who, c: 0.9 if c.fame >= 4 else 0.2, 120)
+        [first, *_] = changes(ReaderModel([]), ReaderModel(rows))
+        self.assertEqual(first["what"], "well-known answer")
+        self.assertEqual(first["before"], 0)
+        self.assertGreater(first["after"], 0.5)
+        same = ReaderModel(rows)
+        self.assertEqual(changes(same, same), [])
 
     def test_explains_itself_in_plain_words(self):
         rows = simulate(lambda who, c: 0.9 if c.fame >= 4 else 0.2, 120)

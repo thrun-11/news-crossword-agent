@@ -82,13 +82,15 @@ $('clear').onclick = () => { Object.values(inputs).forEach(i => { i.value = ''; 
 D.puzzles.forEach((p, i) => { const b = el('button', new Date(p.news_date + 'T00:00').toLocaleDateString('en-IN', {day:'numeric', month:'short'})); b.onclick = () => open(i); $('tabs').append(b) });
 const L = $('learning');
 if (D.log.length) {
-  L.append(el('h2', 'What the creator learned'), el('p', 'After each round it reads the games, updates what it believes about its readers and edits its own clue-writing notes.', 'soft'));
+  L.append(el('h2', 'What the creator learned'), el('p', 'After each round it reads the games and updates what it believes makes a clue easy or hard. It then picks the next eight clues to land every reader on 5 or 6.', 'soft'));
   const score = (e, w) => el('td', `${e.scores[w]} (expected ${e.expected[w].toFixed(1)})`, e.on_target.includes(w) ? 'good' : 'bad'), box = el('div', null, 'scroll');
   box.append(table(['Round', 'News of', ...Object.values(WHO)], D.log.map(e => [e.round, e.news_date, ...Object.keys(WHO).map(w => score(e, w))]))); L.append(box);
   D.log.forEach(e => { const d = L.appendChild(el('details')); d.append(el('summary', `After round ${e.round}`));
     const list = (title, items) => { if (!items.length) return; d.append(el('h3', title)); const u = d.appendChild(el('ul')); u.style.paddingLeft = '20px'; items.forEach(t => u.append(el('li', t))) };
-    list('Beliefs about readers, strongest first', e.learned.map(b => `${b.what}: ${b.effect > 0 ? 'easier' : 'harder'} (${b.effect > 0 ? '+' : ''}${b.effect}, give or take ${b.doubt})`));
-    list('Notes added', e.notes_added); list('Notes dropped', e.notes_dropped) });
+    const plus = n => (n > 0 ? '+' : '') + n;
+    list('Clues it planned', Object.entries(e.planned).map(([k, n]) => `${n} ${k}`));
+    list('What it changed', e.changed.map(m => `${m.what}: ${plus(m.before)} to ${plus(m.after)}`));
+    list('What it now believes, strongest first', e.believes.map(b => `${b.what}: makes a clue ${b.effect > 0 ? 'easier' : 'harder'} (${plus(b.effect)}, give or take ${b.doubt})`)) });
 }
 if (D.compare) {
   const C = D.compare, best = C.arms.trained, range = r => `${r[0]} to ${r[1]}`;

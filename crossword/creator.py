@@ -100,15 +100,11 @@ def ground(row, article, headlines):
     )
 
 
-def draft(articles, notes, client, avoid=(), label="draft"):
+def draft(articles, client, avoid=(), label="draft"):
     headlines = set().union(*(tokens(a.title) for a in articles))
     advice = ""
-    if notes:
-        advice = "Follow your own notes from earlier puzzles:\n" + "".join(
-            f"- {n}\n" for n in notes
-        )
     if avoid:
-        advice += "Do not use these answers again: " + ", ".join(avoid) + "\n"
+        advice = "Do not use these answers again: " + ", ".join(avoid) + "\n"
 
     def write(part):
         batch = {str(i): a for i, a in enumerate(articles) if i % 3 == part}
@@ -263,17 +259,16 @@ def trial(pool, articles, client):
     ]
 
 
-def gather(articles, notes, client):
+def gather(articles, client):
     """A day's reviewed clues, with a second round of drafting if it runs thin."""
-    pool = review(draft(articles, notes, client), client)
+    drafted = draft(articles, client)
+    pool = review(drafted, client)
     stories = {t: {c.source.url for c in pool if c.topic == t} for t in TOPICS}
     thin = [t for t in TOPICS if len(stories[t]) < ENOUGH_STORIES]
     more = [a for a in articles if a.topic in thin]
     if more:
-        used = tuple(sorted({c.answer for c in pool})) + tuple(
-            sorted({c.answer for c in draft(articles, notes, client)})
-        )
-        extra = draft(more, notes, client, avoid=used, label="redraft")
+        tried = sorted({c.answer for c in drafted})
+        extra = draft(more, client, avoid=tried, label="redraft")
         have = {c.answer for c in pool}
         fresh = [c for c in extra if c.answer not in have]
         if fresh:
