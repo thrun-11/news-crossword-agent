@@ -13,6 +13,7 @@ from .storage import digest, read, write
 
 VERCEL = "https://ai-gateway.vercel.sh/v1/chat/completions"
 NVIDIA = "https://integrate.api.nvidia.com/v1/chat/completions"
+SERVED_BY_NVIDIA = ("nvidia/", "qwen/")
 TRIES = 5
 TEMPORARY = (408, 429, 500, 502, 503, 504)
 SPACING = {NVIDIA: 1.5}  # Seconds between calls. The free service stalls if rushed.
@@ -95,7 +96,7 @@ class Gateway:
         validate=None,
     ):
         """Ask once and keep the accepted answer, so any run can be replayed."""
-        nvidia = model.startswith("nvidia/")
+        nvidia = model.startswith(SERVED_BY_NVIDIA)
         body = dict(
             model=model,
             stream=True,

@@ -70,6 +70,7 @@ class GatewayTests(unittest.TestCase):
     def test_each_model_goes_to_its_own_provider_with_its_own_key(self):
         for model, url, key in (
             ("nvidia/some-model", NVIDIA, "nvidia-key"),
+            ("qwen/some-model", NVIDIA, "nvidia-key"),
             ("deepseek/some-model", VERCEL, "vercel-key"),
         ):
             _, [(where, headers, body)], _ = self.ask([Response()], model=model)

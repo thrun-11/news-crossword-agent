@@ -74,7 +74,7 @@ The improvement log records, for each round, what the creator planned, what each
 |---|---|---|
 | Write, test-solve and proofread clues | `deepseek/deepseek-v4.1-flash-1214` | Vercel AI Gateway |
 | Review clues | `zai/glm-4.7` | Vercel AI Gateway |
-| Play as the three readers | `nvidia/nemotron-3.5-super-vl-120b-a12b` | NVIDIA |
+| Play as the three readers | `qwen/qwen4-35b-a3b` | NVIDIA |
 
 All calls go through one adapter, `llm.py`. It retries temporary failures, never switches models, and saves each accepted answer so an interrupted run can resume. Calls to NVIDIA are spaced out, because its free service stalls beyond about 40 a minute.
 

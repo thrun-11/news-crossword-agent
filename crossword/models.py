@@ -11,7 +11,7 @@ Topic = Literal["sports", "entertainment", "current_affairs", "other"]
 LIMITS = dict(zip((t + "_fan" for t in TOPICS), (3, 4, 6)))
 CREATOR_MODEL = "deepseek/deepseek-v4.1-flash-1214"
 CRITIC_MODEL = "zai/glm-4.7"
-PLAYER_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+PLAYER_MODEL = "qwen/qwen4-35b-a3b"
 MODELS = {"creator": CREATOR_MODEL, "critic": CRITIC_MODEL, "player": PLAYER_MODEL}
 
 

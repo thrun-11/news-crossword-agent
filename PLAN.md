@@ -120,3 +120,43 @@ I am submitting on January 1 instead of January 3, so January 1 and 2 can no lon
 | December 31 | 4 | 2 | 5 |
 
 Three of 9 games were on target, well below the 52% in the 12-day test. Drawing three puzzles at random from that test, by the same creator, gives 3 or fewer about 10% of the time. I checked that the readers had answered normally, and kept the puzzles, as the rules require.
+
+# Test 3: a different reader
+
+### I said there would be no third version, and I changed my mind
+
+Test 2's plan said there would be no third version, and that its final puzzles would be the ones I submit. I am breaking that promise. Here is what I knew when I decided:
+
+- Version 2's three final puzzles had done badly, with 3 of 9 games on target.
+- Two other models then played 24 of version 2's saved puzzles ([results](evidence/reader-trial/README.md)). Both landed on target more often than version 2's reader.
+
+So you should not read version 3 as a clean first attempt. To keep it honest:
+
+- Versions 1 and 2 stay in the history as `version-1` and `version-2`, with their results, including the 3 of 9.
+- This section is published before version 3 is trained or tested.
+- **I will submit version 3 whatever this test shows**, and report all three versions side by side.
+
+### What changes
+
+Only the reader. The three personas are now played by **Qwen4 35B** (`qwen/qwen4-35b-a3b`) instead of Nemotron 3.5 Super. The creator, its models, how it learns and the rules of play are the same.
+
+I chose Qwen4 over Nemotron 3 Ultra because its readers behave most like different people. They solved 83% of clues from their own subject and 49% from others. For version 2's reader it was 72% and 54%, and for Ultra 81% and 61%. Ultra was on target about as often.
+
+The reader is the exam, so a change can make scores look better without the creator being better. That is why the test compares trained and untrained creators with the *same* reader. Scores from version 2 and version 3 should not be compared directly.
+
+### The days
+
+| Use | News from |
+|---|---|
+| Training | October 4–8. This creator writes the puzzles I submit. |
+| Two repeat trainings | September 28 to October 2, then September 22–25 and 27 |
+| Test, 12 days | September 3, 4, 9–11, 13–15, 17, 18, 20 and 21 |
+| Final three puzzles | October 9, October 22 and January 1, the day before submission |
+
+I took the most recent unused days with at least 16 full stories. January 1's news was not complete when I wrote this.
+
+### What is compared, and how it is judged
+
+The same as test 2: 12 untrained and 12 trained puzzles a day, which is 432 games on each side. The main measure is how much less the trained creators miss the 5–6 target by, with a 95% range from resampling whole days. If the range includes zero, I will say the improvement is not proven.
+
+The rules from test 1 apply. The final puzzles are the first valid ones, whatever their scores.
