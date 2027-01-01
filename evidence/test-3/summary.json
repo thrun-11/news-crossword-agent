@@ -1,0 +1,48 @@
+{
+  "days": [
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-13",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-20",
+    "2026-09-21"
+  ],
+  "trainings": 3,
+  "arms": {
+    "untrained": {
+      "games": 432,
+      "hits": 169,
+      "average_score": 4.4,
+      "miss": 1.0,
+      "forecast_error": 1.32
+    },
+    "trained": {
+      "games": 432,
+      "hits": 227,
+      "average_score": 5.02,
+      "miss": 0.68,
+      "forecast_error": 1.15,
+      "miss_reduced_by": 0.32,
+      "miss_reduced_range": [
+        0.11,
+        0.52
+      ],
+      "forecast_error_reduced_by": 0.18,
+      "forecast_error_reduced_range": [
+        -0.02,
+        0.38
+      ],
+      "by_training": [
+        0.26,
+        0.39,
+        0.32
+      ]
+    }
+  }
+}

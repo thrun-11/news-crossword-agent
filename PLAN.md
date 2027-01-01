@@ -160,3 +160,18 @@ I took the most recent unused days with at least 16 full stories. January 1's ne
 The same as test 2: 12 untrained and 12 trained puzzles a day, which is 432 games on each side. The main measure is how much less the trained creators miss the 5–6 target by, with a 95% range from resampling whole days. If the range includes zero, I will say the improvement is not proven.
 
 The rules from test 1 apply. The final puzzles are the first valid ones, whatever their scores.
+
+### What happened
+
+All 288 puzzles were played as planned.
+
+| Creator | Games on target | Average miss | Prediction error |
+|---|---:|---:|---:|
+| Untrained | 169 of 432 (39%) | 1.00 | 1.32 |
+| Trained | 227 of 432 (53%) | 0.68 | 1.15 |
+
+- **Learning helped again, with a different reader.** The trained creators cut the average miss by 0.32 words. The 95% range is 0.11 to 0.52, which excludes zero. They did better on 10 of 12 days, and each of the three trainings helped (0.26, 0.39 and 0.32).
+- **Version 3 is not clearly better than version 2.** Its gain is smaller than version 2's 0.45 words, and the two ranges overlap. What it adds is evidence that the method works with a second, quite different reader.
+- **Better prediction is not proven.** The error fell by 0.18 words, with a range from -0.02 to 0.38.
+
+The results are in `evidence/test-3`.
