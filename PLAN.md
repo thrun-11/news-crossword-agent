@@ -104,3 +104,7 @@ All 288 puzzles were played as planned, without interruption.
 - **My guess was wrong in a good way.** I expected a smaller gain than test 1's 0.42 words.
 
 The results are in `evidence/test-2`.
+
+### A change of dates for the final puzzles
+
+I am submitting on January 1 instead of January 3, so January 1 and 2 can no longer be used. The final puzzles now come from **December 18, 19 and 31**. December 31 is the day before submission. The other two are the most recent days with enough stories that no version of this project had used. I wrote this before making any of the three puzzles. The creator and every other rule are unchanged.

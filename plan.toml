@@ -17,5 +17,5 @@ test = [
 ]
 
 # The three puzzles to submit, including the day before submission.
-final = [2026-12-31, 2027-01-01, 2027-01-02]
-submission = 2027-01-03
+final = [2026-12-18, 2026-12-19, 2026-12-31]
+submission = 2027-01-01
