@@ -108,3 +108,5 @@ The results are in `evidence/test-2`.
 ### A change of dates for the final puzzles
 
 I am submitting on January 1 instead of January 3, so January 1 and 2 can no longer be used. The final puzzles now come from **December 18, 19 and 31**. December 31 is the day before submission. The other two are the most recent days with enough stories that no version of this project had used. I wrote this before making any of the three puzzles. The creator and every other rule are unchanged.
+
+**December 19 had to be replaced.** The feeds carried no full entertainment stories that day, so the engine refused to make a puzzle from it. By then the December 18 puzzle existed, and no December 19 puzzle did. I used the same rule as before, at least 16 full stories. The most recent unused day that meets it is **October 28**, which is now the second puzzle.
