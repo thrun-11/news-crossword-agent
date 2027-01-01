@@ -85,4 +85,5 @@ All calls go through one adapter, `llm.py`. It retries temporary failures, never
 - **They sometimes misspell or blank on an easy answer** that a person would get.
 - **The test solver is the same model that writes the clues**, in a fresh session without the answers. It may find that model's style easier than a stranger would.
 - **Code cannot tell whether a clue is fair or enjoyable.** The reviewer and proofreader are models, and some weak clues get past them. Obscure names from the news are the most common problem.
-- **Five rounds is little evidence.** Two trainings on different days can leave the creator with noticeably different beliefs, which is why I repeat the training three times.
+- **Two trainings on different days can leave the creator with different beliefs,** which is why I repeat the training three times.
+- **More of the same would not help much.** On version 3's saved games, five rounds gave about three quarters of the forecasting gain that 120 rounds gave. Adding a second test solver from another company barely changed it.
