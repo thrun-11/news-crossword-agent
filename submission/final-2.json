@@ -1,128 +1,128 @@
 {
   "puzzle_id": "final-2",
-  "news_date": "2026-10-28",
+  "news_date": "2026-10-22",
   "grid": [
-    "#####K###",
-    "#DILJIT##",
-    "U####S##T",
-    "NTA##H##R",
-    "E#S##A##E",
-    "S#TWINKLE",
-    "C#A#####S",
-    "O#NEELAM#",
-    "##A######"
+    "####DELHI",
+    "####A####",
+    "#HAGLEY##",
+    "####E###D",
+    "##PEREZ#I",
+    "##A#####L",
+    "#TRUMP##J",
+    "##I#####I",
+    "##SURJEET"
   ],
   "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 5,
+      "answer": "DELHI",
+      "clue": "Indian capital where the UAE Presidential Court Deputy Chairman arrived this evening.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UAE Presidential Court Deputy Chairman arrives in New Delhi",
+        "url": "https://newsonair.gov.in/uae-presidential-court-deputy-chairman-arrives-in-new-delhi/",
+        "published_date": "2026-10-22"
+      }
+    },
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 6,
-      "answer": "KISHAN",
-      "clue": "He was dethroned from the top T20I batting spot by Abhishek Sharma.",
-      "topic": "sports",
+      "col": 5,
+      "answer": "DALER",
+      "clue": "Singer Mehndi whose interrupted Uttarakhand performance sparked a controversy.",
+      "topic": "entertainment",
       "source": {
-        "title": "Indian opener Abhishek dethrones compatriot Ishan to claim top spot in ICC Men’s T20I batting rankings",
-        "url": "https://newsonair.gov.in/indian-opener-abhishek-dethrones-compatriot-ishan-to-claim-top-spot-in-icc-mens-t20i-batting-rankings/",
-        "published_date": "2026-10-28"
+        "title": "Film body defends Daler Mehndi after Uttarakhand minister’s ‘drunk’ claim, urges PM Modi to ensure artists’ dignity",
+        "url": "https://www.thestatesman.com/entertainment/film-body-defends-daler-mehndi-after-uttarakhand-ministers-drunk-claim-urges-pm-modi-to-ensure-artists-dignity-1503653639.html",
+        "published_date": "2026-10-22"
       }
     },
     {
       "id": "2A",
       "direction": "across",
-      "row": 2,
+      "row": 3,
       "col": 2,
-      "answer": "DILJIT",
-      "clue": "Delhi Police approved this singer's October 30 concert at JLN Stadium after security discussions.",
-      "topic": "entertainment",
+      "answer": "HAGLEY",
+      "clue": "Oval in Christchurch where India began their five-match T20 series against New Zealand.",
+      "topic": "sports",
       "source": {
-        "title": "Diljit Dosanjh’s Delhi concert cleared after security scare: Why are 2,000 guards and a 700-metre no-car zone planned?",
-        "url": "https://www.thestatesman.com/entertainment/diljit-dosanjh-delhi-concert-cleared-after-security-scare-why-are-2000-guards-and-a-700-metre-no-car-zone-planned-1503656084.html",
-        "published_date": "2026-10-28"
+        "title": "India to Face New Zealand in First T20 International at Christchurch Today",
+        "url": "https://newsonair.gov.in/india-to-face-new-zealand-in-first-t20-international-at-christchurch-today/",
+        "published_date": "2026-10-22"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 3,
-      "col": 1,
-      "answer": "UNESCO",
-      "clue": "It partnered with the Sports and Education Ministries for a classroom toolkit.",
+      "row": 4,
+      "col": 9,
+      "answer": "DILJIT",
+      "clue": "Punjabi superstar whose Delhi concert was denied security permission by police.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Diljit Dosanjh’s Delhi concert runs into trouble; police deny security permission ahead of October 30 show: Reports",
+        "url": "https://www.thestatesman.com/entertainment/diljit-dosanjh-delhi-concert-runs-into-trouble-police-deny-security-permission-ahead-of-october-30-show-report-1503653732.html",
+        "published_date": "2026-10-22"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "PEREZ",
+      "clue": "Kealey who lost all three rounds to Prachi in the 80kg-plus quarterfinal.",
       "topic": "sports",
       "source": {
-        "title": "Sports, Education Ministries and UNESCO sign MoU to take clean sport values to every classroom",
-        "url": "https://newsonair.gov.in/sports-education-ministries-and-unesco-sign-mou-to-take-clean-sport-values-to-every-classroom/",
-        "published_date": "2026-10-28"
+        "title": "U-19 World Boxing Championships: Prachi Tokas Enters Semifinals, Assures India of Medal",
+        "url": "https://newsonair.gov.in/u-19-world-boxing-championships-prachi-tokas-enters-semifinals-assures-india-of-medal/",
+        "published_date": "2026-10-22"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 3,
-      "col": 9,
-      "answer": "TREES",
-      "clue": "Ten of these fell and were quickly cleared as Cyclone Arnab hit, according to the minister.",
-      "topic": "current_affairs",
+      "row": 5,
+      "col": 3,
+      "answer": "PARIS",
+      "clue": "Where the former world champion needed 64 minutes to reach the next round.",
+      "topic": "sports",
       "source": {
-        "title": "Railways Minister Ashwini Vaishnaw reviews ground situation with senior officials in wake of Cyclone Arnab",
-        "url": "https://newsonair.gov.in/railways-minister-ashwini-vaishnaw-reviews-ground-situation-with-senior-officials-in-wake-of-cyclone-arnab/",
-        "published_date": "2026-10-28"
+        "title": "P V Sindhu Battles Past Thailand’s Supanida Katethong to Advance at French Open",
+        "url": "https://newsonair.gov.in/p-v-sindhu-battles-past-thailands-supanida-katethong-to-advance-at-french-open/",
+        "published_date": "2026-10-22"
       }
     },
     {
       "id": "5A",
       "direction": "across",
-      "row": 4,
-      "col": 1,
-      "answer": "NTA",
-      "clue": "Agency that extended the UGC NET December application deadline — which three-letter acronym?",
+      "row": 7,
+      "col": 2,
+      "answer": "TRUMP",
+      "clue": "This US President claimed his action prevented Iran from getting nuclear weapons",
       "topic": "current_affairs",
       "source": {
-        "title": "NTA extends last date for UGC NET December 2026 exam applications",
-        "url": "https://newsonair.gov.in/nta-extends-last-date-for-ugc-net-december-2026-exam-applications/",
-        "published_date": "2026-10-28"
+        "title": "Trump Claims US Action Prevented Iran from Acquiring Nuclear Weapons",
+        "url": "https://newsonair.gov.in/trump-claims-us-action-prevented-iran-from-acquiring-nuclear-weapons/",
+        "published_date": "2026-10-22"
       }
     },
     {
-      "id": "6D",
-      "direction": "down",
-      "row": 4,
+      "id": "6A",
+      "direction": "across",
+      "row": 9,
       "col": 3,
-      "answer": "ASTANA",
-      "clue": "The city where Neelam Sirohi and Kajal Dhochak settled for silver at the global wrestling showpiece.",
+      "answer": "SURJEET",
+      "clue": "First name of the skipper guiding India's kabaddi men in Ahmedabad",
       "topic": "sports",
       "source": {
-        "title": "Two Indian women wrestlers clinche silver in 50kg category",
-        "url": "https://newsonair.gov.in/two-indian-women-wrestlers-storm-into-world-championships-finals/",
-        "published_date": "2026-10-28"
-      }
-    },
-    {
-      "id": "7A",
-      "direction": "across",
-      "row": 6,
-      "col": 3,
-      "answer": "TWINKLE",
-      "clue": "She called herself an 'unabashed fangirl' of Roy and said being nominated alongside her is enough.",
-      "topic": "entertainment",
-      "source": {
-        "title": "Nominated for ‘Mrs Funnybones Returns’, ‘unbashed fangirl’ Twinkle Khanna still tells fans to vote for Arundhati Roy",
-        "url": "https://www.thestatesman.com/entertainment/bollywood/nominated-for-mrs-funnybones-returns-unbashed-fangirl-twinkle-khanna-still-tells-fans-to-vote-for-arundhati-roy-1503656111.html",
-        "published_date": "2026-10-28"
-      }
-    },
-    {
-      "id": "8A",
-      "direction": "across",
-      "row": 8,
-      "col": 3,
-      "answer": "NEELAM",
-      "clue": "The Indian wrestler in the 50kg final who faced a four-time world champion from Japan.",
-      "topic": "sports",
-      "source": {
-        "title": "Kajal Dhochak, Neelam Sirohi win silver as India make history at Wrestling World Championships",
-        "url": "https://www.thestatesman.com/sports/kajal-dhochak-neelam-sirohi-win-silver-as-india-make-history-at-wrestling-world-championships-1503656380.html",
-        "published_date": "2026-10-28"
+        "title": "Commonwealth Kabaddi Championship 2026 to Begin in Ahmedabad on October 23",
+        "url": "https://newsonair.gov.in/commonwealth-kabaddi-championship-2026-to-begin-in-ahmedabad-on-october-23/",
+        "published_date": "2026-10-22"
       }
     }
   ],
@@ -131,94 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "3D",
-          "guess": "UNESCO"
-        },
-        {
-          "word": "1D",
-          "guess": "SURYAK"
-        },
-        {
           "word": "2A",
-          "guess": ""
+          "guess": "HAGLEY"
+        },
+        {
+          "word": "3D",
+          "guess": "DILJIT"
+        },
+        {
+          "word": "4A",
+          "guess": "PEREZ"
+        },
+        {
+          "word": "5A",
+          "guess": "TRUMP"
         },
         {
           "word": "4D",
+          "guess": "PARIS"
+        },
+        {
+          "word": "6A",
+          "guess": "SURJEET"
+        },
+        {
+          "word": "1A",
+          "guess": "DELHI"
+        },
+        {
+          "word": "1D",
           "guess": ""
         }
       ],
-      "gave_up": true,
-      "words_solved": 1
+      "gave_up": false,
+      "words_solved": 7
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "2A",
+          "word": "3D",
           "guess": "DILJIT"
         },
         {
-          "word": "7A",
-          "guess": "TWINKLE"
+          "word": "1D",
+          "guess": "DALER"
         },
         {
           "word": "5A",
-          "guess": "UGC"
+          "guess": "TRUMP"
         },
         {
-          "word": "1D",
-          "guess": ""
-        },
-        {
-          "word": "3D",
-          "guess": ""
+          "word": "1A",
+          "guess": "DELHI"
         },
         {
           "word": "4D",
+          "guess": "PARIS"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "6A",
           "guess": ""
         }
       ],
-      "gave_up": true,
-      "words_solved": 2
+      "gave_up": false,
+      "words_solved": 5
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "2A",
+          "word": "1A",
+          "guess": "DELHI"
+        },
+        {
+          "word": "3D",
           "guess": "DILJIT"
         },
         {
           "word": "5A",
-          "guess": "NTA"
+          "guess": "TRUMP"
         },
         {
-          "word": "8A",
-          "guess": "VINESH"
+          "word": "2A",
+          "guess": "SAXTON"
         },
         {
           "word": "4D",
-          "guess": "TOWER"
+          "guess": "PARIS"
         },
         {
-          "word": "6D",
-          "guess": "ALMATY"
+          "word": "4A",
+          "guess": "PATEN"
         },
         {
           "word": "1D",
           "guess": ""
         },
         {
-          "word": "3D",
-          "guess": ""
-        },
-        {
-          "word": "7A",
+          "word": "6A",
           "guess": ""
         }
       ],
-      "gave_up": true,
-      "words_solved": 2
+      "gave_up": false,
+      "words_solved": 4
     }
   ]
 }

@@ -175,3 +175,17 @@ All 288 puzzles were played as planned.
 - **Better prediction is not proven.** The error fell by 0.18 words, with a range from -0.02 to 0.38.
 
 The results are in `evidence/test-3`.
+
+### How the final puzzles did
+
+| News from | Sports | Entertainment | Current affairs |
+|---|---:|---:|---:|
+| October 9 | 2 | 4 | 4 |
+| October 22 | 7 | 5 | 4 |
+| January 1 | 3 | 2 | 5 |
+
+Two of 9 games were on target, against 53% in the 12-day test. These are the first puzzles the engine made for these days. All three pass the checker, the readers answered normally, and I kept them, as the rules require.
+
+- **On its own, this could be bad luck.** Drawing three puzzles at random from the test, by the same creator, gives 2 or fewer about 10% of the time.
+- **With version 2's finals, luck is a weak explanation.** The two sets hit 5 of 18. Drawing both from their own tests gives 5 or fewer only about 2% of the time.
+- **The puzzles were too hard.** The creator expected readers to solve 5.3 words on average, and they solved 4.0. The tests show the same lean: five of the six trained creators expected about half a word more than readers solved. I only looked for this after seeing the final scores, so it is a lead to follow, not a tested result.

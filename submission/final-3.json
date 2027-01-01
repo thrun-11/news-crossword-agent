@@ -1,128 +1,128 @@
 {
   "puzzle_id": "final-3",
-  "news_date": "2026-12-31",
+  "news_date": "2027-01-01",
   "grid": [
-    "SIKKIM###",
-    "#T######B",
-    "#A#K##D#H",
-    "#N#O##O#A",
-    "CARLSEN#N",
-    "#G#K##Y#S",
-    "VAHAN#I#A",
-    "#R#T####L",
-    "##KALYANI"
+    "#D##GAGAN",
+    "#E##A###I",
+    "#STARC##C",
+    "#A##D###K",
+    "SILVER###",
+    "A###N####",
+    "M########",
+    "ANUPAM###",
+    "R########"
   ],
   "words": [
     {
-      "id": "1A",
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "DESAI",
+      "clue": "Retired Justice chairing Delhi's committee on a common civil code",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Delhi government sets up expert committee on Uniform Civil Code",
+        "url": "https://newsonair.gov.in/delhi-government-sets-up-expert-committee-on-uniform-civil-code/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2A",
       "direction": "across",
       "row": 1,
-      "col": 1,
-      "answer": "SIKKIM",
-      "clue": "Anu Chhetri broke a barrier for this Himalayan state in women's air pistol shooting.",
+      "col": 5,
+      "answer": "GAGAN",
+      "clue": "First name of the Indian Olympic Association President who attended the National Games review.",
       "topic": "sports",
       "source": {
-        "title": "Anu Chhetri becomes 1st woman from Sikkim to qualify as National-Level Shooter",
-        "url": "https://newsonair.gov.in/anu-chhetri-becomes-1st-woman-from-sikkim-to-qualify-as-national-level-shooter/",
-        "published_date": "2026-12-31"
+        "title": "Union Minister Dr Mansukh Mandaviya reviews preparations for National Games in Meghalaya",
+        "url": "https://newsonair.gov.in/union-minister-dr-mansukh-mandaviya-reviews-preparations-for-national-games-in-meghalaya/",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 2,
-      "answer": "ITANAGAR",
-      "clue": "City that hosted the 2026 Throwball International Cup.",
-      "topic": "sports",
+      "col": 5,
+      "answer": "GARDEN",
+      "clue": "Part of the Chennai locality name of Rajinikanth's residence, Poes ___",
+      "topic": "entertainment",
       "source": {
-        "title": "India wins both men’s and women’s categories at International Throwball Cup 2026",
-        "url": "https://newsonair.gov.in/india-wins-both-mens-and-womens-categories-at-international-throwball-cup-2026/",
-        "published_date": "2026-12-31"
+        "title": "WATCH: Rajinikanth welcomes New Year 2027 with fans outside his Poes Garden residence, videos go viral",
+        "url": "https://www.thestatesman.com/entertainment/southern_cinema/watch-rajinikanth-welcomes-new-year-2027-with-fans-outside-his-poes-garden-residence-videos-go-viral-1503681025.html",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 2,
+      "row": 1,
       "col": 9,
-      "answer": "BHANSALI",
-      "clue": "Filmmaker whose romantic drama Devdas gave Shreya Ghoshal her Bollywood playback debut.",
+      "answer": "NICK",
+      "clue": "He posted a collection of photos from the past year captioned 'What a year'.",
       "topic": "entertainment",
       "source": {
-        "title": "‘Every new year is like a new melody’: Shreya Ghoshal shares heartfelt 2027 wishes ahead of Indian Idol 17 premiere",
-        "url": "https://www.thestatesman.com/entertainment/every-new-year-is-like-a-new-melody-shreya-ghoshal-shares-heartfelt-2027-wishes-ahead-of-indian-idol-17-premiere-1503680714.html",
-        "published_date": "2026-12-31"
+        "title": "‘What a year’: Nick Jonas shares 2026 photo dump featuring Priyanka Chopra, daughter Malti and brothers Joe and Kevin",
+        "url": "https://www.thestatesman.com/entertainment/what-a-year-nick-jonas-shares-2026-photo-dump-featuring-priyanka-chopra-daughter-malti-and-brothers-joe-and-kevin-1503681013.html",
+        "published_date": "2027-01-01"
       }
     },
     {
-      "id": "4D",
-      "direction": "down",
+      "id": "4A",
+      "direction": "across",
       "row": 3,
-      "col": 4,
-      "answer": "KOLKATA",
-      "clue": "The inaugural World Girmitiya Games are scheduled to be held in this eastern Indian city.",
+      "col": 2,
+      "answer": "STARC",
+      "clue": "Australian fast bowler who hinted at retiring from ODIs after the 2027 World Cup",
       "topic": "sports",
       "source": {
-        "title": "International contigents start to arrive for World Girmitiya Games to be held in Kolkata from January 3",
-        "url": "https://newsonair.gov.in/international-contigents-start-to-arrive-for-world-girmitiya-games-to-be-held-in-kolkata-from-january-3/",
-        "published_date": "2026-12-31"
+        "title": "Mitchell Starc drops retirement hint, reveals plans for ODI future after 2027 World Cup",
+        "url": "https://www.thestatesman.com/sports/mitchell-starc-drops-retirement-hint-reveals-plans-for-odi-future-after-2027-world-cup-1503681020.html",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "SILVER",
+      "clue": "Bullion metal that rose over 0.9 per cent to 1,47,825 rupees per kg",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Gold climbs to ₹1.23 lakh, silver crosses ₹1.47 lakh per kg",
+        "url": "https://newsonair.gov.in/gold-climbs-to-%e2%82%b91-23-lakh-silver-crosses-%e2%82%b91-47-lakh-per-kg/",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "5D",
       "direction": "down",
-      "row": 3,
-      "col": 7,
-      "answer": "DONYI",
-      "clue": "One half of the celestial pair symbolising truth and light in the Arunachal festival.",
-      "topic": "current_affairs",
+      "row": 5,
+      "col": 1,
+      "answer": "SAMAR",
+      "clue": "Ranbir's fighter pilot in Bhansali's film shares his name with this poster greeting.",
+      "topic": "entertainment",
       "source": {
-        "title": "Union Minister Kiren Rijiju extends greetings on auspicious occasion of Donyi Polo Day",
-        "url": "https://newsonair.gov.in/union-minister-kiren-rijiju-extends-greetings-on-auspicious-occasion-of-donyi-polo-day/",
-        "published_date": "2026-12-31"
+        "title": "‘Samar will see you on 21st January 2027’: Ranbir Kapoor’s new look in ‘Love & War’ ahead of theatrical release",
+        "url": "https://www.thestatesman.com/entertainment/bollywood/samar-will-see-you-on-21st-january-2027-ranbir-kapoors-new-look-in-love-war-ahead-of-theatrical-release-1503681053.html",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 5,
+      "row": 8,
       "col": 1,
-      "answer": "CARLSEN",
-      "clue": "Norwegian chess grandmaster who won a record tenth World Blitz title: Magnus ___.",
-      "topic": "sports",
-      "source": {
-        "title": "World Number One Magnus Carlsen of Norway wins FIDE World Blitz Championship in Istanbul",
-        "url": "https://newsonair.gov.in/world-number-one-magnus-carlsen-of-norway-wins-fide-world-blitz-championship-in-istanbul/",
-        "published_date": "2026-12-31"
-      }
-    },
-    {
-      "id": "7A",
-      "direction": "across",
-      "row": 7,
-      "col": 1,
-      "answer": "VAHAN",
-      "clue": "The portal named in a fake letter about delayed insurance policy updates, debunked by PIB.",
+      "answer": "ANUPAM",
+      "clue": "Actor Kher's first name in the headline about his mother's blessings",
       "topic": "current_affairs",
       "source": {
-        "title": "Govt debunks fake letter purportedly issued by Ministry of Road Transport and Highways",
-        "url": "https://newsonair.gov.in/govt-debunks-fake-letter-purportedly-issued-by-ministry-of-road-transport-and-highways/",
-        "published_date": "2026-12-31"
-      }
-    },
-    {
-      "id": "8A",
-      "direction": "across",
-      "row": 9,
-      "col": 3,
-      "answer": "KALYANI",
-      "clue": "Controller General of Accounts who attended the My Stamp release for the ICAS.",
-      "topic": "current_affairs",
-      "source": {
-        "title": "FM Nirmala Sitharaman releases My Stamp to mark 5 decades of Indian Civil Accounts Service",
-        "url": "https://newsonair.gov.in/fm-nirmala-sitharaman-releases-my-stamp-to-mark-5-decades-of-indian-civil-accounts-service/",
-        "published_date": "2026-12-31"
+        "title": "PM Modi meets Anupam Kher’s mother, seeks blessings",
+        "url": "https://newsonair.gov.in/pm-modi-meets-anupam-khers-mother-seeks-blessings/",
+        "published_date": "2027-01-01"
       }
     }
   ],
@@ -131,63 +131,59 @@
       "persona": "sports_fan",
       "attempts": [
         {
+          "word": "2A",
+          "guess": "GAGAN"
+        },
+        {
           "word": "2D",
-          "guess": "ITANAGAR"
+          "guess": "GARDEN"
         },
         {
-          "word": "6A",
-          "guess": "CARLSEN"
-        },
-        {
-          "word": "1A",
-          "guess": "SIKKIM"
-        },
-        {
-          "word": "4D",
-          "guess": "KOLKATA"
+          "word": "4A",
+          "guess": "STARC"
         },
         {
           "word": "3D",
-          "guess": ""
+          "guess": "NANI"
         },
         {
           "word": "5D",
-          "guess": ""
+          "guess": "ROCKS"
         },
         {
-          "word": "7A",
-          "guess": ""
+          "word": "6A",
+          "guess": "DELZAD"
         }
       ],
       "gave_up": true,
-      "words_solved": 4
+      "words_solved": 3
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "6A",
-          "guess": "CARLSEN"
-        },
-        {
-          "word": "4D",
-          "guess": "KOLKATA"
-        },
-        {
-          "word": "5D",
-          "guess": "SUNMO"
-        },
-        {
-          "word": "1A",
-          "guess": ""
-        },
-        {
           "word": "2D",
-          "guess": ""
+          "guess": "GARDEN"
+        },
+        {
+          "word": "4A",
+          "guess": "STARC"
         },
         {
           "word": "3D",
-          "guess": ""
+          "guess": "DUMP"
+        },
+        {
+          "word": "5D",
+          "guess": "HAPPY"
+        },
+        {
+          "word": "2A",
+          "guess": "GAURI"
+        },
+        {
+          "word": "6A",
+          "guess": "DALTON"
         }
       ],
       "gave_up": true,
@@ -197,35 +193,35 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "SIKKIM"
-        },
-        {
-          "word": "6A",
-          "guess": "CARLSEN"
-        },
-        {
-          "word": "4D",
-          "guess": "KOLKATA"
-        },
-        {
-          "word": "7A",
-          "guess": "VAHAN"
-        },
-        {
-          "word": "5D",
-          "guess": "DONYI"
-        },
-        {
-          "word": "8A",
-          "guess": "SANJAYK"
-        },
-        {
-          "word": "2D",
-          "guess": ""
+          "word": "1D",
+          "guess": "DESAI"
         },
         {
           "word": "3D",
+          "guess": "NICK"
+        },
+        {
+          "word": "4A",
+          "guess": "STARC"
+        },
+        {
+          "word": "5A",
+          "guess": "SILVER"
+        },
+        {
+          "word": "6A",
+          "guess": "ANUPAM"
+        },
+        {
+          "word": "5D",
+          "guess": "SURAJ"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
           "guess": ""
         }
       ],

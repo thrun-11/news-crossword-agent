@@ -2,7 +2,7 @@
 
 One agent writes a 9×9 crossword from a day of real news. Another plays it as a sports fan, an entertainment fan and a current affairs fan, who read the news in the morning and solve from memory at night. After each round the creator studies their games and changes what it writes next. A good puzzle lets every reader solve 5 or 6 of its 8 words.
 
-**Does it learn?** Yes. In a test on 12 days it had never seen, the trained creator landed on target in 53% of games, against 39% for the untrained one. An earlier test with a different set of readers showed the same thing.
+**Does it learn?** Yes. In a test on 12 days it had never seen, the trained creator landed on target in 53% of games, against 39% for the untrained one. An earlier test with a different set of readers showed the same thing. The three final puzzles did much worse, with 2 of 9 games on target, and the [report](REPORT.pdf) says what I make of that.
 
 There are three versions, and this is the third. Each earlier one is kept under its tag.
 
@@ -11,7 +11,8 @@ There are three versions, and this is the third. Each earlier one is kept under 
 | Readers | Had the news open | Solve from memory (Nemotron 3.5 Super) | Solve from memory (Qwen4 35B) |
 | The creator learns | How many clues to take from each subject | What makes a clue solvable | The same as version 2 |
 | On target, untrained and trained | 2 of 9 and 9 of 9 | 34% and 52% | 39% and 53% |
-| Why I moved on | Readers could look everything up, so the scores meant nothing | Its final puzzles hit only 3 of 9, and its readers behaved too much alike | |
+| Final puzzles on target | 9 of 9 | 3 of 9 | 2 of 9 |
+| Why I moved on | Readers could look everything up, so the scores meant nothing | Its final puzzles did badly, and its readers behaved too much alike | |
 | Code | [`version-1`](https://github.com/thrun-11/news-crossword-agent/tree/version-1) | [`version-2`](https://github.com/thrun-11/news-crossword-agent/tree/version-2) | `main` |
 
 Versions 2 and 3 have different readers, so compare trained with untrained rather than one version with another.

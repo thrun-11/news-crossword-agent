@@ -1,128 +1,128 @@
 {
   "puzzle_id": "final-1",
-  "news_date": "2026-12-18",
+  "news_date": "2026-10-09",
   "grid": [
-    "#####G#K#",
-    "P#SONOWAL",
-    "O####L#T#",
-    "L##B#M#H#",
-    "L##H#A#M#",
-    "A#SUHANA#",
-    "R##T#L#N#",
-    "DERA###D#",
-    "###NEETU#"
+    "I####B###",
+    "M####H###",
+    "DEOGHAR##",
+    "###A#V##K",
+    "COUNCIL#E",
+    "###P#N##A",
+    "##RAMADAN",
+    "###T####U",
+    "#JAISWAL#"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 6,
-      "answer": "GOLMAAL",
-      "clue": "Ajay Devgn comedy franchise whose fifth trailer features Akshay Kumar as Bala Bhau.",
-      "topic": "entertainment",
+      "col": 1,
+      "answer": "IMD",
+      "clue": "This agency issued the rainfall alert for Keralam and Tamil Nadu.",
+      "topic": "current_affairs",
       "source": {
-        "title": "Golmaal 5 trailer: Akshay Kumar’s Bala Bhau brings new trouble for Ajay Devgn; Sharman Joshi makes a comeback",
-        "url": "https://www.thestatesman.com/entertainment/bollywood/golmaal-5-trailer-akshay-kumars-bala-bhau-brings-new-trouble-for-ajay-devgn-sharman-joshi-makes-a-comeback-1503675911.html",
-        "published_date": "2026-12-18"
+        "title": "IMD forecasts heavy rainfall in Keralam, Mahe, Tamil Nadu and Puducherry till tomorrow",
+        "url": "https://newsonair.gov.in/imd-warns-of-heavy-rain-in-kerala-uttarakhand-and-parts-of-southern-india/",
+        "published_date": "2026-10-09"
       }
     },
     {
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 8,
-      "answer": "KATHMANDU",
-      "clue": "The Himalayan capital where an eight-run win sealed a qualifier berth.",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Nepal qualify for 2027 Cricket World Cup Qualifier, defeating Namibia in Kathmandu",
-        "url": "https://newsonair.gov.in/nepal-qualify-for-2027-cricket-world-cup-qualifier-defeating-namibia-in-kathmandu/",
-        "published_date": "2026-12-18"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 2,
-      "col": 1,
-      "answer": "POLLARD",
-      "clue": "He announced his playing farewell after 16 years with the Mumbai franchise.",
+      "col": 6,
+      "answer": "BHAVINA",
+      "clue": "This table tennis star is one of India's flag bearers for the Aichi-Nagoya Games.",
       "topic": "sports",
       "source": {
-        "title": "Kieron Pollard announces end of playing career with Mumbai Indians, looks back at 5 IPL titles and 2 Champions League trophies",
-        "url": "https://www.thestatesman.com/sports/kieron-pollard-announces-end-of-playing-career-with-mumbai-indians-looks-back-at-5-ipl-titles-and-2-champions-league-trophies-1503675934.html",
-        "published_date": "2026-12-18"
+        "title": "Indian para-shooters protest against PCI over selection policy ahead of Asian Para Games",
+        "url": "https://www.thestatesman.com/sports/indian-para-shooters-protest-against-pci-over-selection-policy-ahead-of-asian-para-games-1503648907.html",
+        "published_date": "2026-10-09"
       }
     },
     {
-      "id": "4A",
+      "id": "3A",
       "direction": "across",
-      "row": 2,
-      "col": 3,
-      "answer": "SONOWAL",
-      "clue": "The Ports and Shipping Minister spoke about a tanker attack with Indian crew.",
+      "row": 3,
+      "col": 1,
+      "answer": "DEOGHAR",
+      "clue": "Vice President visits this Jharkhand town for a medical institute event.",
       "topic": "current_affairs",
       "source": {
-        "title": "Singapore-flagged tanker carrying 15 Indian seafarers targeted in projectile attack: Union Minister Sarbananda Sonowal",
-        "url": "https://newsonair.gov.in/singapore-flagged-tanker-carrying-15-indian-seafarers-targeted-in-projectile-attack-union-minister-sarbananda-sonowal/",
-        "published_date": "2026-12-18"
+        "title": "Vice President C. P. Radhakrishnan to Visit Jharkhand’s Deoghar Tomorrow",
+        "url": "https://newsonair.gov.in/vice-president-c-p-radhakrishnan-to-visit-jharkhands-deoghar-tomorrow/",
+        "published_date": "2026-10-09"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "GANPATI",
+      "clue": "Katrina's appearance at an Ambani celebration of this elephant-headed deity sparked mean comments online.",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Be your own biggest cheerleader’: Katrina Kaif breaks silence being trolled and body-shamed after welcoming son Vihaan",
+        "url": "https://www.thestatesman.com/entertainment/bollywood/be-your-own-biggest-cheerleader-katrina-kaif-breaks-silence-being-trolled-and-body-shamed-after-welcoming-son-vihaan-1503648965.html",
+        "published_date": "2026-10-09"
       }
     },
     {
       "id": "5D",
       "direction": "down",
       "row": 4,
-      "col": 4,
-      "answer": "BHUTAN",
-      "clue": "This Himalayan kingdom marked its 119th National Day in New Delhi.",
-      "topic": "current_affairs",
+      "col": 9,
+      "answer": "KEANU",
+      "clue": "Questions remain whether this actor, who voiced Johnny Silverhand, will join the live-action film.",
+      "topic": "entertainment",
       "source": {
-        "title": "Union Minister Manohar Lal participates in 119th National Day Celebrations of Bhutan in New Delhi",
-        "url": "https://newsonair.gov.in/union-minister-manohar-lal-participates-in-119th-national-day-celebrations-of-bhutan-in-new-delhi/",
-        "published_date": "2026-12-18"
+        "title": "‘Cyberpunk 2077’ movie is happening at Paramount: What we know about the deal, the story and the Keanu Reeves question",
+        "url": "https://www.thestatesman.com/entertainment/hollywood/cyberpunk-2077-movie-is-happening-at-paramount-what-we-know-about-the-deal-the-story-and-the-keanu-reeves-question-1503648898.html",
+        "published_date": "2026-10-09"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 6,
-      "col": 3,
-      "answer": "SUHANA",
-      "clue": "This actress shares screen space with her father for the first time in King.",
-      "topic": "entertainment",
+      "row": 5,
+      "col": 1,
+      "answer": "COUNCIL",
+      "clue": "This body approved a new round of GST reforms.",
+      "topic": "current_affairs",
       "source": {
-        "title": "Shah Rukh Khan announces ‘King’ advance booking date: When and where to book tickets for the December 24 release",
-        "url": "https://www.thestatesman.com/entertainment/bollywood/shah-rukh-khan-announces-king-advance-booking-date-when-and-where-to-book-tickets-for-the-december-24-release-1503675834.html",
-        "published_date": "2026-12-18"
+        "title": "PM Modi Welcomes New Round of GST Reforms Approved by GST Council",
+        "url": "https://newsonair.gov.in/pm-modi-welcomes-new-round-of-gst-reforms-approved-by-gst-council/",
+        "published_date": "2026-10-09"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 8,
-      "col": 1,
-      "answer": "DERA",
-      "clue": "First word of the Baba Nanak area where the late-night firing was reported.",
-      "topic": "entertainment",
+      "row": 7,
+      "col": 3,
+      "answer": "RAMADAN",
+      "clue": "Religious month before which a January-February PSL was deemed risky, echoing 2024",
+      "topic": "sports",
       "source": {
-        "title": "Goldy Dhillon claims firing at Guru Randhawa’s Gurdaspur residence, warns singer he cannot escape even abroad",
-        "url": "https://www.thestatesman.com/entertainment/goldy-dhillon-claims-firing-at-guru-randhawas-gurdaspur-residence-warns-singer-he-cannot-escape-even-abroad-1503675877.html",
-        "published_date": "2026-12-18"
+        "title": "PSL 2027 to clash with IPL for third straight year, dates confirmed",
+        "url": "https://www.thestatesman.com/sports/psl-2027-to-clash-with-ipl-for-third-straight-year-dates-confirmed-1503648983.html",
+        "published_date": "2026-10-09"
       }
     },
     {
       "id": "8A",
       "direction": "across",
       "row": 9,
-      "col": 4,
-      "answer": "NEETU",
-      "clue": "This actress explained on a talk show why her husband shielded their daughter.",
-      "topic": "entertainment",
+      "col": 2,
+      "answer": "JAISWAL",
+      "clue": "This MEA spokesperson posted about serving the nation and its people.",
+      "topic": "current_affairs",
       "source": {
-        "title": "Neetu Kapoor reveals why Rishi Kapoor never wanted daughter Riddhima to enter Bollywood: ‘He was insecure and possessive’",
-        "url": "https://www.thestatesman.com/entertainment/bollywood/neetu-kapoor-reveals-why-rishi-kapoor-never-wanted-daughter-riddhima-to-enter-bollywood-he-was-insecure-and-possessive-1503675943.html",
-        "published_date": "2026-12-18"
+        "title": "MEA reaffirms commitment to serving the nation on Indian Foreign Service Day",
+        "url": "https://newsonair.gov.in/mea-reaffirms-commitment-to-serving-the-nation-on-indian-foreign-service-day/",
+        "published_date": "2026-10-09"
       }
     }
   ],
@@ -131,118 +131,106 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "KATHMANDU"
-        },
-        {
-          "word": "3D",
-          "guess": "POLLARD"
+          "word": "7A",
+          "guess": "RAMADAN"
         },
         {
           "word": "1D",
-          "guess": "GOLMAAL"
-        },
-        {
-          "word": "5D",
-          "guess": "BHUTAN"
+          "guess": "IMD"
         },
         {
           "word": "6A",
-          "guess": "SUHANA"
+          "guess": "CABINET"
         },
         {
-          "word": "7A",
-          "guess": "DURA"
+          "word": "2D",
+          "guess": ""
         },
         {
-          "word": "8A",
-          "guess": "NEENU"
-        },
-        {
-          "word": "4A",
+          "word": "3A",
           "guess": ""
         }
       ],
       "gave_up": true,
-      "words_solved": 5
+      "words_solved": 2
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "KATHMANDU"
-        },
-        {
           "word": "1D",
-          "guess": "GOLMAAL"
+          "guess": "IMD"
         },
         {
-          "word": "3D",
-          "guess": "POLLARD"
+          "word": "4D",
+          "guess": "GANPATI"
         },
         {
           "word": "5D",
-          "guess": "BHUTAN"
-        },
-        {
-          "word": "6A",
-          "guess": "SUHANA"
-        },
-        {
-          "word": "8A",
-          "guess": "NEETU"
+          "guess": "KEANU"
         },
         {
           "word": "7A",
-          "guess": "DERA"
+          "guess": "RAMADAN"
         },
         {
-          "word": "4A",
+          "word": "2D",
+          "guess": "BHAVANA"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
           "guess": ""
         }
       ],
-      "gave_up": false,
-      "words_solved": 7
+      "gave_up": true,
+      "words_solved": 4
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "KATHMANDU"
-        },
-        {
-          "word": "3D",
-          "guess": "POLLARD"
-        },
-        {
           "word": "1D",
-          "guess": "GOLMAAL"
+          "guess": "IMD"
         },
         {
-          "word": "5D",
-          "guess": "BHUTAN"
+          "word": "3A",
+          "guess": "DEOGHAR"
         },
         {
           "word": "6A",
-          "guess": "SUHANA"
+          "guess": "COUNCIL"
+        },
+        {
+          "word": "4D",
+          "guess": "GANESHA"
+        },
+        {
+          "word": "5D",
+          "guess": "KEANU"
         },
         {
           "word": "7A",
-          "guess": "DERA"
+          "guess": "RAMAZAN"
+        },
+        {
+          "word": "2D",
+          "guess": ""
         },
         {
           "word": "8A",
-          "guess": "NEELU"
-        },
-        {
-          "word": "4A",
           "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 4
     }
   ]
 }
