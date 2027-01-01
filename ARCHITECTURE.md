@@ -63,9 +63,10 @@ The improvement log records, for each round, what the creator planned, what each
 |---|---|
 | Readers solve from memory | In my first version they had the news open and solved exactly the clues they could look up. Every score was 5, 5, 6. Nothing about the clues mattered, so there was nothing worth learning. |
 | Learn difficulty with statistics, not a language model | Five rounds give about 120 attempts. That is enough for six numbers and far too little for fine-tuning. The result can be read, tested and explained. |
-| Blind trials | They predict solving better than any other signal I tried. In development, readers solved 87% of clues the test solver always got, and 11% of those it never got. |
+| Blind trials | They predict solving better than any other signal I tried. While building version 2, readers solved 87% of clues the test solver always got, and 11% of those it never got. |
 | Two trials, not one | Clues chosen for one lucky success turned out harder than they looked. A second trial removed most of that error. A third added little. |
 | No self-written notes | I also let the creator rewrite its own clue-writing instructions after each round. A test on 12 unseen days showed no benefit, so I removed them. The code for that version is tagged `test-1`, and [PLAN.md](PLAN.md) has the numbers. |
+| Qwen4 as the readers | In a side trial its three readers differed most from each other: 83% of clues solved in their own subject, 49% elsewhere. See [the trial](evidence/reader-trial/README.md). |
 | Three model families | The writer, the reviewer and the player are different models. A model that marks or solves its own clues tends to share its own mistakes. |
 
 ## Models

@@ -2,7 +2,19 @@
 
 One agent writes a 9×9 crossword from a day of real news. Another plays it as a sports fan, an entertainment fan and a current affairs fan, who read the news in the morning and solve from memory at night. After each round the creator studies their games and changes what it writes next. A good puzzle lets every reader solve 5 or 6 of its 8 words.
 
-**Does it learn?** Yes. On 12 days it had never seen, the trained creator landed on target in 52% of games, against 34% for the untrained one, and did better on every one of the 12 days. The three final puzzles happened to do worse, with 3 of 9 games on target. The [report](REPORT.pdf) explains why I kept them.
+**Does it learn?** Yes. In a test on 12 days it had never seen, the trained creator landed on target in 53% of games, against 39% for the untrained one. An earlier test with a different set of readers showed the same thing.
+
+There are three versions, and this is the third. Each earlier one is kept under its tag.
+
+| | Version 1 | Version 2 | Version 3, submitted |
+|---|---|---|---|
+| Readers | Had the news open | Solve from memory (Nemotron 3.5 Super) | Solve from memory (Qwen4 35B) |
+| The creator learns | How many clues to take from each subject | What makes a clue solvable | The same as version 2 |
+| On target, untrained and trained | 2 of 9 and 9 of 9 | 34% and 52% | 39% and 53% |
+| Why I moved on | Readers could look everything up, so the scores meant nothing | Its final puzzles hit only 3 of 9, and its readers behaved too much alike | |
+| Code | [`version-1`](https://github.com/thrun-11/news-crossword-agent/tree/version-1) | [`version-2`](https://github.com/thrun-11/news-crossword-agent/tree/version-2) | `main` |
+
+Versions 2 and 3 have different readers, so compare trained with untrained rather than one version with another.
 
 | Start here | |
 |---|---|
@@ -10,7 +22,7 @@ One agent writes a 9×9 crossword from a day of real news. Another plays it as a
 | [submission/](submission) | The three final puzzles and the [improvement log](submission/improvement.md) |
 | [crossword.html](crossword.html) | Download and open it to play the puzzles and see what was learned |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How each part works, and why |
-| [PLAN.md](PLAN.md) | The two tests, with plans published before they ran |
+| [PLAN.md](PLAN.md) | The three tests, with plans published before they ran, including why I broke my own rule to make version 3 |
 
 ## Set up
 
