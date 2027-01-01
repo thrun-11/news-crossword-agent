@@ -2,7 +2,7 @@
 
 One agent writes a 9×9 crossword from a day of real news. Another plays it as a sports fan, an entertainment fan and a current affairs fan, who read the news in the morning and solve from memory at night. After each round the creator studies their games and changes what it writes next. A good puzzle lets every reader solve 5 or 6 of its 8 words.
 
-**Does it learn?** Yes. On 12 days it had never seen, the trained creator landed on target in 52% of games, against 34% for the untrained one, and did better on every one of the 12 days.
+**Does it learn?** Yes. On 12 days it had never seen, the trained creator landed on target in 52% of games, against 34% for the untrained one, and did better on every one of the 12 days. The three final puzzles happened to do worse, with 3 of 9 games on target. The [report](REPORT.pdf) explains why I kept them.
 
 | Start here | |
 |---|---|

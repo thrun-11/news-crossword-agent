@@ -1,0 +1,224 @@
+{
+  "puzzle_id": "final-2",
+  "news_date": "2026-10-28",
+  "grid": [
+    "#####K###",
+    "#DILJIT##",
+    "U####S##T",
+    "NTA##H##R",
+    "E#S##A##E",
+    "S#TWINKLE",
+    "C#A#####S",
+    "O#NEELAM#",
+    "##A######"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "KISHAN",
+      "clue": "He was dethroned from the top T20I batting spot by Abhishek Sharma.",
+      "topic": "sports",
+      "source": {
+        "title": "Indian opener Abhishek dethrones compatriot Ishan to claim top spot in ICC Men’s T20I batting rankings",
+        "url": "https://newsonair.gov.in/indian-opener-abhishek-dethrones-compatriot-ishan-to-claim-top-spot-in-icc-mens-t20i-batting-rankings/",
+        "published_date": "2026-10-28"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "DILJIT",
+      "clue": "Delhi Police approved this singer's October 30 concert at JLN Stadium after security discussions.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Diljit Dosanjh’s Delhi concert cleared after security scare: Why are 2,000 guards and a 700-metre no-car zone planned?",
+        "url": "https://www.thestatesman.com/entertainment/diljit-dosanjh-delhi-concert-cleared-after-security-scare-why-are-2000-guards-and-a-700-metre-no-car-zone-planned-1503656084.html",
+        "published_date": "2026-10-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "UNESCO",
+      "clue": "It partnered with the Sports and Education Ministries for a classroom toolkit.",
+      "topic": "sports",
+      "source": {
+        "title": "Sports, Education Ministries and UNESCO sign MoU to take clean sport values to every classroom",
+        "url": "https://newsonair.gov.in/sports-education-ministries-and-unesco-sign-mou-to-take-clean-sport-values-to-every-classroom/",
+        "published_date": "2026-10-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "TREES",
+      "clue": "Ten of these fell and were quickly cleared as Cyclone Arnab hit, according to the minister.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Railways Minister Ashwini Vaishnaw reviews ground situation with senior officials in wake of Cyclone Arnab",
+        "url": "https://newsonair.gov.in/railways-minister-ashwini-vaishnaw-reviews-ground-situation-with-senior-officials-in-wake-of-cyclone-arnab/",
+        "published_date": "2026-10-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "NTA",
+      "clue": "Agency that extended the UGC NET December application deadline — which three-letter acronym?",
+      "topic": "current_affairs",
+      "source": {
+        "title": "NTA extends last date for UGC NET December 2026 exam applications",
+        "url": "https://newsonair.gov.in/nta-extends-last-date-for-ugc-net-december-2026-exam-applications/",
+        "published_date": "2026-10-28"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 3,
+      "answer": "ASTANA",
+      "clue": "The city where Neelam Sirohi and Kajal Dhochak settled for silver at the global wrestling showpiece.",
+      "topic": "sports",
+      "source": {
+        "title": "Two Indian women wrestlers clinche silver in 50kg category",
+        "url": "https://newsonair.gov.in/two-indian-women-wrestlers-storm-into-world-championships-finals/",
+        "published_date": "2026-10-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 3,
+      "answer": "TWINKLE",
+      "clue": "She called herself an 'unabashed fangirl' of Roy and said being nominated alongside her is enough.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Nominated for ‘Mrs Funnybones Returns’, ‘unbashed fangirl’ Twinkle Khanna still tells fans to vote for Arundhati Roy",
+        "url": "https://www.thestatesman.com/entertainment/bollywood/nominated-for-mrs-funnybones-returns-unbashed-fangirl-twinkle-khanna-still-tells-fans-to-vote-for-arundhati-roy-1503656111.html",
+        "published_date": "2026-10-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 3,
+      "answer": "NEELAM",
+      "clue": "The Indian wrestler in the 50kg final who faced a four-time world champion from Japan.",
+      "topic": "sports",
+      "source": {
+        "title": "Kajal Dhochak, Neelam Sirohi win silver as India make history at Wrestling World Championships",
+        "url": "https://www.thestatesman.com/sports/kajal-dhochak-neelam-sirohi-win-silver-as-india-make-history-at-wrestling-world-championships-1503656380.html",
+        "published_date": "2026-10-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "UNESCO"
+        },
+        {
+          "word": "1D",
+          "guess": "SURYAK"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 1
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "DILJIT"
+        },
+        {
+          "word": "7A",
+          "guess": "TWINKLE"
+        },
+        {
+          "word": "5A",
+          "guess": "UGC"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 2
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "DILJIT"
+        },
+        {
+          "word": "5A",
+          "guess": "NTA"
+        },
+        {
+          "word": "8A",
+          "guess": "VINESH"
+        },
+        {
+          "word": "4D",
+          "guess": "TOWER"
+        },
+        {
+          "word": "6D",
+          "guess": "ALMATY"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 2
+    }
+  ]
+}

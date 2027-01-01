@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-18",
+  "grid": [
+    "#####G#K#",
+    "P#SONOWAL",
+    "O####L#T#",
+    "L##B#M#H#",
+    "L##H#A#M#",
+    "A#SUHANA#",
+    "R##T#L#N#",
+    "DERA###D#",
+    "###NEETU#"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "GOLMAAL",
+      "clue": "Ajay Devgn comedy franchise whose fifth trailer features Akshay Kumar as Bala Bhau.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Golmaal 5 trailer: Akshay Kumar’s Bala Bhau brings new trouble for Ajay Devgn; Sharman Joshi makes a comeback",
+        "url": "https://www.thestatesman.com/entertainment/bollywood/golmaal-5-trailer-akshay-kumars-bala-bhau-brings-new-trouble-for-ajay-devgn-sharman-joshi-makes-a-comeback-1503675911.html",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "KATHMANDU",
+      "clue": "The Himalayan capital where an eight-run win sealed a qualifier berth.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Nepal qualify for 2027 Cricket World Cup Qualifier, defeating Namibia in Kathmandu",
+        "url": "https://newsonair.gov.in/nepal-qualify-for-2027-cricket-world-cup-qualifier-defeating-namibia-in-kathmandu/",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "POLLARD",
+      "clue": "He announced his playing farewell after 16 years with the Mumbai franchise.",
+      "topic": "sports",
+      "source": {
+        "title": "Kieron Pollard announces end of playing career with Mumbai Indians, looks back at 5 IPL titles and 2 Champions League trophies",
+        "url": "https://www.thestatesman.com/sports/kieron-pollard-announces-end-of-playing-career-with-mumbai-indians-looks-back-at-5-ipl-titles-and-2-champions-league-trophies-1503675934.html",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 2,
+      "col": 3,
+      "answer": "SONOWAL",
+      "clue": "The Ports and Shipping Minister spoke about a tanker attack with Indian crew.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Singapore-flagged tanker carrying 15 Indian seafarers targeted in projectile attack: Union Minister Sarbananda Sonowal",
+        "url": "https://newsonair.gov.in/singapore-flagged-tanker-carrying-15-indian-seafarers-targeted-in-projectile-attack-union-minister-sarbananda-sonowal/",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 4,
+      "answer": "BHUTAN",
+      "clue": "This Himalayan kingdom marked its 119th National Day in New Delhi.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Union Minister Manohar Lal participates in 119th National Day Celebrations of Bhutan in New Delhi",
+        "url": "https://newsonair.gov.in/union-minister-manohar-lal-participates-in-119th-national-day-celebrations-of-bhutan-in-new-delhi/",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 3,
+      "answer": "SUHANA",
+      "clue": "This actress shares screen space with her father for the first time in King.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Shah Rukh Khan announces ‘King’ advance booking date: When and where to book tickets for the December 24 release",
+        "url": "https://www.thestatesman.com/entertainment/bollywood/shah-rukh-khan-announces-king-advance-booking-date-when-and-where-to-book-tickets-for-the-december-24-release-1503675834.html",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "DERA",
+      "clue": "First word of the Baba Nanak area where the late-night firing was reported.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Goldy Dhillon claims firing at Guru Randhawa’s Gurdaspur residence, warns singer he cannot escape even abroad",
+        "url": "https://www.thestatesman.com/entertainment/goldy-dhillon-claims-firing-at-guru-randhawas-gurdaspur-residence-warns-singer-he-cannot-escape-even-abroad-1503675877.html",
+        "published_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "NEETU",
+      "clue": "This actress explained on a talk show why her husband shielded their daughter.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Neetu Kapoor reveals why Rishi Kapoor never wanted daughter Riddhima to enter Bollywood: ‘He was insecure and possessive’",
+        "url": "https://www.thestatesman.com/entertainment/bollywood/neetu-kapoor-reveals-why-rishi-kapoor-never-wanted-daughter-riddhima-to-enter-bollywood-he-was-insecure-and-possessive-1503675943.html",
+        "published_date": "2026-12-18"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "KATHMANDU"
+        },
+        {
+          "word": "3D",
+          "guess": "POLLARD"
+        },
+        {
+          "word": "1D",
+          "guess": "GOLMAAL"
+        },
+        {
+          "word": "5D",
+          "guess": "BHUTAN"
+        },
+        {
+          "word": "6A",
+          "guess": "SUHANA"
+        },
+        {
+          "word": "7A",
+          "guess": "DURA"
+        },
+        {
+          "word": "8A",
+          "guess": "NEENU"
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "KATHMANDU"
+        },
+        {
+          "word": "1D",
+          "guess": "GOLMAAL"
+        },
+        {
+          "word": "3D",
+          "guess": "POLLARD"
+        },
+        {
+          "word": "5D",
+          "guess": "BHUTAN"
+        },
+        {
+          "word": "6A",
+          "guess": "SUHANA"
+        },
+        {
+          "word": "8A",
+          "guess": "NEETU"
+        },
+        {
+          "word": "7A",
+          "guess": "DERA"
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "KATHMANDU"
+        },
+        {
+          "word": "3D",
+          "guess": "POLLARD"
+        },
+        {
+          "word": "1D",
+          "guess": "GOLMAAL"
+        },
+        {
+          "word": "5D",
+          "guess": "BHUTAN"
+        },
+        {
+          "word": "6A",
+          "guess": "SUHANA"
+        },
+        {
+          "word": "7A",
+          "guess": "DERA"
+        },
+        {
+          "word": "8A",
+          "guess": "NEELU"
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

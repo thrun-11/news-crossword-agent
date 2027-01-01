@@ -1,0 +1,236 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2026-12-31",
+  "grid": [
+    "SIKKIM###",
+    "#T######B",
+    "#A#K##D#H",
+    "#N#O##O#A",
+    "CARLSEN#N",
+    "#G#K##Y#S",
+    "VAHAN#I#A",
+    "#R#T####L",
+    "##KALYANI"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "SIKKIM",
+      "clue": "Anu Chhetri broke a barrier for this Himalayan state in women's air pistol shooting.",
+      "topic": "sports",
+      "source": {
+        "title": "Anu Chhetri becomes 1st woman from Sikkim to qualify as National-Level Shooter",
+        "url": "https://newsonair.gov.in/anu-chhetri-becomes-1st-woman-from-sikkim-to-qualify-as-national-level-shooter/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "ITANAGAR",
+      "clue": "City that hosted the 2026 Throwball International Cup.",
+      "topic": "sports",
+      "source": {
+        "title": "India wins both men’s and women’s categories at International Throwball Cup 2026",
+        "url": "https://newsonair.gov.in/india-wins-both-mens-and-womens-categories-at-international-throwball-cup-2026/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "BHANSALI",
+      "clue": "Filmmaker whose romantic drama Devdas gave Shreya Ghoshal her Bollywood playback debut.",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Every new year is like a new melody’: Shreya Ghoshal shares heartfelt 2027 wishes ahead of Indian Idol 17 premiere",
+        "url": "https://www.thestatesman.com/entertainment/every-new-year-is-like-a-new-melody-shreya-ghoshal-shares-heartfelt-2027-wishes-ahead-of-indian-idol-17-premiere-1503680714.html",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "KOLKATA",
+      "clue": "The inaugural World Girmitiya Games are scheduled to be held in this eastern Indian city.",
+      "topic": "sports",
+      "source": {
+        "title": "International contigents start to arrive for World Girmitiya Games to be held in Kolkata from January 3",
+        "url": "https://newsonair.gov.in/international-contigents-start-to-arrive-for-world-girmitiya-games-to-be-held-in-kolkata-from-january-3/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "DONYI",
+      "clue": "One half of the celestial pair symbolising truth and light in the Arunachal festival.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Union Minister Kiren Rijiju extends greetings on auspicious occasion of Donyi Polo Day",
+        "url": "https://newsonair.gov.in/union-minister-kiren-rijiju-extends-greetings-on-auspicious-occasion-of-donyi-polo-day/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "CARLSEN",
+      "clue": "Norwegian chess grandmaster who won a record tenth World Blitz title: Magnus ___.",
+      "topic": "sports",
+      "source": {
+        "title": "World Number One Magnus Carlsen of Norway wins FIDE World Blitz Championship in Istanbul",
+        "url": "https://newsonair.gov.in/world-number-one-magnus-carlsen-of-norway-wins-fide-world-blitz-championship-in-istanbul/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "VAHAN",
+      "clue": "The portal named in a fake letter about delayed insurance policy updates, debunked by PIB.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Govt debunks fake letter purportedly issued by Ministry of Road Transport and Highways",
+        "url": "https://newsonair.gov.in/govt-debunks-fake-letter-purportedly-issued-by-ministry-of-road-transport-and-highways/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "KALYANI",
+      "clue": "Controller General of Accounts who attended the My Stamp release for the ICAS.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "FM Nirmala Sitharaman releases My Stamp to mark 5 decades of Indian Civil Accounts Service",
+        "url": "https://newsonair.gov.in/fm-nirmala-sitharaman-releases-my-stamp-to-mark-5-decades-of-indian-civil-accounts-service/",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "ITANAGAR"
+        },
+        {
+          "word": "6A",
+          "guess": "CARLSEN"
+        },
+        {
+          "word": "1A",
+          "guess": "SIKKIM"
+        },
+        {
+          "word": "4D",
+          "guess": "KOLKATA"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "CARLSEN"
+        },
+        {
+          "word": "4D",
+          "guess": "KOLKATA"
+        },
+        {
+          "word": "5D",
+          "guess": "SUNMO"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 2
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SIKKIM"
+        },
+        {
+          "word": "6A",
+          "guess": "CARLSEN"
+        },
+        {
+          "word": "4D",
+          "guess": "KOLKATA"
+        },
+        {
+          "word": "7A",
+          "guess": "VAHAN"
+        },
+        {
+          "word": "5D",
+          "guess": "DONYI"
+        },
+        {
+          "word": "8A",
+          "guess": "SANJAYK"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}
