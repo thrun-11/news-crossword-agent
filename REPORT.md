@@ -37,7 +37,7 @@ Every attempt by a reader is evidence: this reader, this kind of clue, solved or
 
 Yes, in both tests, though nearly half of all games still miss. Version 3 is not clearly better than version 2. It shows the method also works with a second reader.
 
-**The final puzzles came out too hard.** Readers solved 2, 4, 4 (Oct 9), then 7, 5, 4 (Oct 22), then 3, 2, 5 (Jan 1). Version 2's finals were weak too, and my tests say two sets this poor should happen only about 2 times in 100, so I don't put it down to luck alone. The creator expected 5.3 words here and readers solved 4.0. Five of the six creators I trained for the tests were too hopeful in the same way. I kept these puzzles because I had promised to submit the first valid ones.
+**The final puzzles came out too hard.** Readers solved 2, 4, 4 (Oct 9), then 7, 5, 4 (Oct 22), then 3, 2, 5 (Jan 1). Version 2's finals were weak too, and my tests say two sets this poor should happen only about 2 times in 100, so I don't put it down to luck alone. The creator expected 5.3 words here and readers solved 4.0. Five of the six creators I trained for the tests were too hopeful in the same way. I kept these puzzles because I had promised to submit the first valid ones. Then I tested one fix on saved games: rehearsing each clue with a stand-in for each reader. Its forecasts got slightly better, but the puzzles it picked did not, so I left it out.
 
 **I broke my own rule to make version 3.** I had published that there would be none. Then version 2's finals hit 3 of 9, and a side trial suggested other readers behaved more like separate people. I published the change before testing it, and committed to submitting version 3 whatever happened.
 
